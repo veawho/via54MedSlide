@@ -25,10 +25,6 @@ class AntigravityAdapter(BaseAgentAdapter):
         return env_hit or dir_hit
 
     def auto_bind(self, project_root: str) -> Dict[str, Any]:
-        target_dir = os.path.expanduser("~/.gemini/antigravity/skills/via54medslide")
-        os.makedirs(target_dir, exist_ok=True)
-
-        skill_md = os.path.join(target_dir, "SKILL.md")
         skill_content = f"""---
 name: via54medslide
 description: 生产级循证医学/学术幻灯片生成引擎 (via54MedSlide)。支持大纲自动重构、文献角标 100% 覆盖、Knuth-Plass 微折行避头尾、Flexbox 弹性盒排版与 AABB 视网膜几何防遮挡质检。
@@ -48,15 +44,37 @@ description: 生产级循证医学/学术幻灯片生成引擎 (via54MedSlide)�
 - 视网膜几何质检与文献合规审查: `python3 -m via54medslide.cli audit <pptx_file>`
 - 交互式分步生成向导: `python3 -m via54medslide.cli wizard`
 """
-        with open(skill_md, "w", encoding="utf-8") as f:
-            f.write(skill_content)
+        # Try global skill first, then workspace local skill
+        cands = [
+            os.path.expanduser("~/.gemini/antigravity/skills/via54medslide"),
+            os.path.join(project_root, ".gemini", "skills", "via54medslide"),
+            os.path.join(project_root, "skills", "via54medslide"),
+        ]
+        bound_path = None
+        for cand in cands:
+            try:
+                os.makedirs(cand, exist_ok=True)
+                skill_md = os.path.join(cand, "SKILL.md")
+                with open(skill_md, "w", encoding="utf-8") as f:
+                    f.write(skill_content)
+                bound_path = skill_md
+                break
+            except Exception:
+                continue
 
-        return {
-            "status": "success",
-            "agent": self.agent_id,
-            "skill_path": skill_md,
-            "message": "已成功将 via54MedSlide 挂载为 Antigravity 全局技能 (~/.gemini/antigravity/skills/via54medslide)"
-        }
+        if bound_path:
+            return {
+                "status": "success",
+                "agent": self.agent_id,
+                "skill_path": bound_path,
+                "message": f"已成功将 via54MedSlide 挂载为 Antigravity 技能 ({bound_path})"
+            }
+        else:
+            return {
+                "status": "partial",
+                "agent": self.agent_id,
+                "message": "已就绪，可在会话中直接以 Python CLI 方式调用 via54medslide"
+            }
 
     def get_invocation_instructions(self) -> str:
         return "在 Antigravity 中，输入或调用技能 via54medslide，或直接运行 'via54medslide gui' 即可。"

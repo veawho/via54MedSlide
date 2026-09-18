@@ -11,14 +11,20 @@ import unittest
 import os
 import sys
 
-from algo.flexbox_engine import (
-    FlexNode, FlexDirection, JustifyContent, AlignItems, FlexboxSolver, Rect
-)
-from algo.knuth_plass import KnuthPlassTypesetter
-from algo.layout_solver import LayoutSolver
-from algo.slide_ir import DeckIR, SlideIR, CardIR, SlideArchetype
-from algo.patch_engine import SlidePatchEngine
-from algo.visual_linter import VisualLinter, LintReport, LintViolation
+try:
+    from .flexbox_engine import FlexNode, FlexDirection, JustifyContent, AlignItems, FlexboxSolver, Rect
+    from .knuth_plass import KnuthPlassTypesetter
+    from .layout_solver import LayoutSolver
+    from .slide_ir import DeckIR, SlideIR, CardIR, SlideArchetype
+    from .patch_engine import SlidePatchEngine
+    from .visual_linter import VisualLinter, LintReport, LintViolation
+except (ImportError, ValueError):
+    from via54medslide.algo.flexbox_engine import FlexNode, FlexDirection, JustifyContent, AlignItems, FlexboxSolver, Rect
+    from via54medslide.algo.knuth_plass import KnuthPlassTypesetter
+    from via54medslide.algo.layout_solver import LayoutSolver
+    from via54medslide.algo.slide_ir import DeckIR, SlideIR, CardIR, SlideArchetype
+    from via54medslide.algo.patch_engine import SlidePatchEngine
+    from via54medslide.algo.visual_linter import VisualLinter, LintReport, LintViolation
 
 
 class TestFlexboxEngine(unittest.TestCase):
