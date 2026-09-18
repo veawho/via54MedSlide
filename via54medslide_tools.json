@@ -1,0 +1,42 @@
+[
+  {
+    "name": "generate_presentation",
+    "description": "Generate high-standard evidence-based medical PowerPoint presentation with zero overlaps and 100% citation coverage.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "academic-defense",
+            "clinical-training",
+            "rapid-overview"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "description": "LLM model to synthesize content (e.g. deepseek-v4-flash, minimax-m3)"
+        },
+        "output_path": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "audit_presentation",
+    "description": "Perform AABB geometric collision detection and 36-reference coverage audit on a PPTX file.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pptx_path": {
+          "type": "string",
+          "description": "Absolute path to presentation"
+        }
+      },
+      "required": [
+        "pptx_path"
+      ]
+    }
+  }
+]
