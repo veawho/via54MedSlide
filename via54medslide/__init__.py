@@ -1,0 +1,24 @@
+"""
+via54MedSlide - Production-Grade Universal Medical Presentation & Layout Engine
+Multi-Agent Compatible · Zero-Collision Guarantee · 100% Citation Coverage
+"""
+
+__version__ = "3.0.0"
+__author__ = "veawho"
+
+from .core.plan import DeckPlan, build_default_plan
+from .core.pipeline import generate_deck, generate_deck_from_plan
+from .core.auditor import MedicalDeckAuditor
+from .core.doctor import run_diagnostics
+from .adapters import detect_active_agents, auto_bind_all
+
+__all__ = [
+    "DeckPlan",
+    "build_default_plan",
+    "generate_deck",
+    "generate_deck_from_plan",
+    "MedicalDeckAuditor",
+    "run_diagnostics",
+    "detect_active_agents",
+    "auto_bind_all",
+]
