@@ -708,174 +708,908 @@ class TraeWorkStudioHandler(SimpleHTTPRequestHandler):
 
 
 def get_studio_html() -> str:
-    """Return the complete standalone HTML/JS/CSS Web GUI Studio."""
-    return """<!DOCTYPE html>
-<html lang="zh-CN">
+    """Return the complete standalone HTML/JS/CSS Web GUI Studio (Marvis × Apple Keynote Liquid Glass HIG)."""
+    return r"""<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TraeWork MedSlide Studio - 医学学术演示文稿智能生产工作台</title>
+  <title>via54MedSlide Studio - 医学学术演示文稿智能生产工作台</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('via54_theme');
+        var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
   <style>
-    :root {
-      --primary: #347785;
-      --accent: #F0B323;
-      --bg: #090d16;
-      --card: #131b2e;
-      --card-border: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --success: #10b981;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); }
-    body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    /* ============================================================================
+     * via54Lab OS — Marvis × macOS Sequoia × iOS 18 Liquid Glass HIG
+     * ============================================================================ */
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --v54-bg: #F5F6F8;
+      --v54-card: #FFFFFF;
+      --v54-card-translucent: rgba(255, 255, 255, 0.86);
+      --v54-subtle: #EEF0F4;
+      --v54-subtle-alpha: rgba(15, 15, 15, 0.035);
+      --v54-subtle-hover: rgba(15, 15, 15, 0.06);
 
-    /* Top Bar */
-    header { background: #0f172a; border-bottom: 1px solid var(--card-border); padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo { background: linear-gradient(135deg, #0284c7, #347785); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px; letter-spacing: 1px; }
-    .brand-title { font-size: 15px; font-weight: 700; color: #fff; }
-    .brand-sub { font-size: 12px; color: var(--text-muted); }
-    .status-group { display: flex; align-items: center; gap: 12px; }
-    .asset-pill { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); padding: 4px 10px; border-radius: 999px; font-size: 12px; color: #cbd5e1; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
-    .dot.yellow { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
-    .btn-header { background: #1e293b; border: 1px solid var(--card-border); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
-    .btn-header:hover { background: #334155; }
-    .btn-primary { background: var(--primary); border: none; color: #fff; }
-    .btn-primary:hover { filter: brightness(1.1); }
+      --v54-glass: rgba(255, 255, 255, 0.78);
+      --v54-glass-elevated: rgba(255, 255, 255, 0.88);
+      --v54-glass-blur: blur(24px) saturate(180%);
+      --v54-glass-border: rgba(0, 0, 0, 0.07);
+      --v54-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      --v54-backdrop-scrim: rgba(17, 19, 24, 0.28);
+
+      --v54-border: rgba(0, 0, 0, 0.07);
+      --v54-border-strong: rgba(0, 0, 0, 0.12);
+
+      --v54-text: #111318;
+      --v54-text-secondary: #4B5565;
+      --v54-text-muted: #7A8496;
+
+      --v54-accent: #0866FF;
+      --v54-accent-hover: #0052D9;
+      --v54-accent-soft: rgba(8, 102, 255, 0.10);
+      --v54-accent-border: rgba(8, 102, 255, 0.24);
+
+      --v54-pill-ink: #111318;
+      --v54-pill-ink-hover: #262A34;
+      --v54-pill-ink-text: #FFFFFF;
+
+      --v54-green: #34C759;
+      --v54-green-soft: rgba(52, 199, 89, 0.13);
+      --v54-green-ink: #167934;
+      --v54-amber: #FF9500;
+      --v54-amber-soft: rgba(255, 149, 0, 0.14);
+      --v54-amber-ink: #9A5500;
+      --v54-red: #FF3B30;
+      --v54-red-soft: rgba(255, 59, 48, 0.12);
+      --v54-red-ink: #B42318;
+
+      --v54-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.03);
+      --v54-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --v54-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06);
+      --v54-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.10);
+      --v54-shadow-glass: 0 8px 28px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+
+      --v54-seg-bg: rgba(15, 15, 15, 0.055);
+      --v54-seg-thumb: #FFFFFF;
+      --v54-seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.09), 0 1px 1px rgba(0, 0, 0, 0.04);
+
+      --v54-term-bg: #16181D;
+      --v54-term-bar: #1F2229;
+      --v54-term-border: rgba(255, 255, 255, 0.08);
+      --v54-term-text: #EAECEF;
+      --v54-term-muted: #8E97A8;
+
+      --v54-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+      --v54-font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+      --v54-ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --v54-ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+      --v54-focus-ring: 0 0 0 3px rgba(8, 102, 255, 0.28);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --v54-bg: #111215;
+      --v54-card: #1D1E22;
+      --v54-card-translucent: rgba(38, 39, 44, 0.82);
+      --v54-subtle: #25272D;
+      --v54-subtle-alpha: rgba(255, 255, 255, 0.05);
+      --v54-subtle-hover: rgba(255, 255, 255, 0.085);
+
+      --v54-glass: rgba(28, 29, 34, 0.78);
+      --v54-glass-elevated: rgba(36, 37, 43, 0.88);
+      --v54-glass-border: rgba(255, 255, 255, 0.09);
+      --v54-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --v54-backdrop-scrim: rgba(0, 0, 0, 0.58);
+
+      --v54-border: rgba(255, 255, 255, 0.08);
+      --v54-border-strong: rgba(255, 255, 255, 0.14);
+
+      --v54-text: #F5F7FA;
+      --v54-text-secondary: #A8B0BE;
+      --v54-text-muted: #768092;
+
+      --v54-accent: #0A84FF;
+      --v54-accent-hover: #409CFF;
+      --v54-accent-soft: rgba(10, 132, 255, 0.16);
+      --v54-accent-border: rgba(10, 132, 255, 0.34);
+
+      --v54-pill-ink: #F5F7FA;
+      --v54-pill-ink-hover: #FFFFFF;
+      --v54-pill-ink-text: #111215;
+
+      --v54-green: #30D158;
+      --v54-green-soft: rgba(48, 209, 88, 0.16);
+      --v54-green-ink: #6CE48A;
+      --v54-amber: #FF9F0A;
+      --v54-amber-soft: rgba(255, 159, 10, 0.17);
+      --v54-amber-ink: #FFC057;
+      --v54-red: #FF453A;
+      --v54-red-soft: rgba(255, 69, 58, 0.16);
+      --v54-red-ink: #FF827A;
+
+      --v54-shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.24);
+      --v54-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
+      --v54-shadow-md: 0 12px 34px rgba(0, 0, 0, 0.44);
+      --v54-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.58);
+      --v54-shadow-glass: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+      --v54-seg-bg: rgba(255, 255, 255, 0.07);
+      --v54-seg-thumb: #2C2E35;
+      --v54-seg-shadow: 0 2px 6px rgba(0, 0, 0, 0.36);
+
+      --v54-term-bg: #15161A;
+      --v54-term-bar: #1D1F25;
+      --v54-term-border: rgba(255, 255, 255, 0.08);
+      --v54-term-text: #F5F7FA;
+      --v54-term-muted: #768092;
+      --v54-focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.36);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+    body {
+      font-family: var(--v54-font-sans);
+      background: var(--v54-bg);
+      color: var(--v54-text);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 240ms var(--v54-ease-apple), color 240ms var(--v54-ease-apple);
+    }
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: none;
+      box-shadow: var(--v54-focus-ring);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      :root, [data-theme="light"] { --v54-glass: #FFFFFF; --v54-glass-elevated: #FFFFFF; --v54-card-translucent: #FFFFFF; --v54-glass-blur: none; }
+      [data-theme="dark"] { --v54-glass: #1D1E22; --v54-glass-elevated: #25272D; --v54-card-translucent: #1D1E22; --v54-glass-blur: none; }
+      header, .canvas-pagination, .filmstrip-arrow, .v54-modal-sheet, .v54-modal-backdrop { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* Frosted Keynote-Style Top Bar */
+    header.keynote-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      min-height: 60px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--v54-glass);
+      backdrop-filter: var(--v54-glass-blur);
+      -webkit-backdrop-filter: var(--v54-glass-blur);
+      border-bottom: 1px solid var(--v54-glass-border);
+      box-shadow: var(--v54-shadow-glass), var(--v54-specular-top);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-logo {
+      background: var(--v54-pill-ink);
+      color: var(--v54-pill-ink-text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 10px;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 14.5px; font-weight: 700; color: var(--v54-text); display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .brand-version { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; background: var(--v54-accent-soft); color: var(--v54-accent); }
+    .brand-sub { font-size: 11.5px; color: var(--v54-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+
+    /* Apple Segmented Controls */
+    .mode-switch-container,
+    .v54-seg {
+      display: inline-flex;
+      align-items: center;
+      background: var(--v54-seg-bg);
+      border: 1px solid var(--v54-border);
+      border-radius: 9999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .mode-tab-btn,
+    .v54-seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--v54-text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--v54-ease-apple), color 150ms var(--v54-ease-apple), box-shadow 150ms var(--v54-ease-apple);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mode-tab-btn:hover, .v54-seg-btn:hover { color: var(--v54-text); }
+    .mode-tab-btn.active, .v54-seg-btn.is-active {
+      background: var(--v54-seg-thumb);
+      color: var(--v54-text);
+      box-shadow: var(--v54-seg-shadow);
+    }
+
+    .status-group { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+    .asset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--v54-subtle);
+      border: 1px solid var(--v54-border);
+      padding: 5px 10px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--v54-text-secondary);
+      white-space: nowrap;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--v54-green); }
+    .dot.yellow { background: var(--v54-amber); }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--v54-card);
+      border: 1px solid var(--v54-border);
+      color: var(--v54-text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--v54-ease-apple), border-color 150ms var(--v54-ease-apple), transform 150ms var(--v54-ease-spring);
+    }
+    .btn-header:hover { background: var(--v54-subtle); border-color: var(--v54-border-strong); transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--v54-accent);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(8, 102, 255, 0.22);
+    }
+    .btn-primary:hover { background: var(--v54-accent-hover); border-color: transparent; color: #FFFFFF; }
+    .btn-amber { background: var(--v54-amber-soft); border-color: transparent; color: var(--v54-amber-ink); }
+    .btn-amber:hover { filter: brightness(0.96); background: var(--v54-amber-soft); }
 
     /* Presets Strip */
-    .presets-bar { background: #131b2e; border-bottom: 1px solid var(--card-border); padding: 8px 24px; display: flex; align-items: center; gap: 12px; }
-    .preset-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .preset-chip { padding: 6px 14px; border-radius: 6px; font-size: 12px; cursor: pointer; border: 1px solid var(--card-border); background: #0f172a; color: #cbd5e1; transition: all 0.15s; }
-    .preset-chip:hover { border-color: #475569; }
-    .preset-chip.active { background: rgba(52, 119, 133, 0.25); border-color: var(--primary); color: #38bdf8; font-weight: 600; }
+    .presets-bar {
+      background: var(--v54-card-translucent);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border-bottom: 1px solid var(--v54-border);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+    }
+    .preset-label { font-size: 12px; font-weight: 600; color: var(--v54-text-muted); white-space: nowrap; }
+    .preset-chip {
+      padding: 5px 13px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--v54-border);
+      background: var(--v54-card);
+      color: var(--v54-text-secondary);
+      white-space: nowrap;
+      transition: all 150ms var(--v54-ease-apple);
+    }
+    .preset-chip:hover { border-color: var(--v54-border-strong); color: var(--v54-text); }
+    .preset-chip.active { background: var(--v54-pill-ink); border-color: transparent; color: var(--v54-pill-ink-text); font-weight: 600; }
 
-    /* Main Studio Layout */
-    .studio-body { display: grid; grid-template-columns: 360px 1fr 320px; flex: 1; overflow: hidden; }
+    /* Main Studio 3-Column Marvis Workbench */
+    .studio-body {
+      display: grid;
+      grid-template-columns: 332px minmax(0, 1fr) 326px;
+      gap: 14px;
+      padding: 14px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
 
-    /* Column 1: Variables Controller */
-    .col-variables { background: #0e1626; border-right: 1px solid var(--card-border); display: flex; flex-direction: column; overflow: hidden; }
-    .panel-header { padding: 12px 16px; border-bottom: 1px solid var(--card-border); font-size: 12px; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
-    .panel-scroll { flex: 1; overflow-y: auto; padding: 16px; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .form-input { width: 100%; background: #090d16; border: 1px solid var(--card-border); color: #fff; padding: 8px 10px; border-radius: 6px; font-size: 12px; outline: none; transition: border-color 0.15s; }
-    .form-input:focus { border-color: var(--primary); }
-    .form-select { width: 100%; background: #090d16; border: 1px solid var(--card-border); color: #fff; padding: 8px 10px; border-radius: 6px; font-size: 12px; outline: none; }
+    .col-variables {
+      background: var(--v54-card-translucent);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--v54-border);
+      border-radius: 22px;
+      box-shadow: var(--v54-shadow-sm), var(--v54-specular-top);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .col-inspector {
+      background: var(--v54-subtle);
+      border: 1px solid var(--v54-border);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--v54-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--v54-text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--v54-subtle-alpha);
+    }
+    .panel-scroll { flex: 1; overflow-y: auto; padding: 14px; }
+
+    .surface-card {
+      background: var(--v54-card);
+      border: 1px solid var(--v54-border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 14px;
+      box-shadow: var(--v54-shadow-xs);
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--v54-text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      background: var(--v54-card);
+      border: 1px solid var(--v54-border-strong);
+      color: var(--v54-text);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 150ms var(--v54-ease-apple), box-shadow 150ms var(--v54-ease-apple);
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--v54-accent); box-shadow: var(--v54-focus-ring); }
+    .form-input[readonly] { background: var(--v54-subtle); color: var(--v54-text-secondary); }
     .color-picker-row { display: flex; align-items: center; gap: 8px; }
-    .color-swatch { width: 28px; height: 28px; border-radius: 4px; border: 1px solid var(--card-border); cursor: pointer; }
+    .color-swatch { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--v54-border-strong); cursor: pointer; background: var(--v54-card); padding: 2px; }
 
-    /* Slide Item Nav */
-    .slide-list-nav { margin-top: 16px; border-top: 1px solid var(--card-border); padding-top: 12px; }
-    .slide-nav-item { padding: 8px 10px; border-radius: 6px; margin-bottom: 4px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12px; transition: background 0.15s; }
-    .slide-nav-item:hover { background: rgba(255,255,255,0.04); }
-    .slide-nav-item.active { background: rgba(52, 119, 133, 0.2); border-left: 3px solid var(--primary); color: #38bdf8; font-weight: 600; }
+    .mono-chip {
+      font-size: 11px;
+      font-family: var(--v54-font-mono);
+      background: var(--v54-subtle);
+      color: var(--v54-text);
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--v54-border);
+      word-break: break-all;
+    }
 
-    /* Column 2: Center Stage & Execution */
-    .col-stage { background: #070a12; display: flex; flex-direction: column; overflow: hidden; }
-    .stage-action-bar { padding: 16px 24px; background: #0f172a; border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .btn-generate { background: linear-gradient(135deg, #0284c7, #347785); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(2,132,199,0.3); transition: transform 0.1s, filter 0.15s; }
-    .btn-generate:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-generate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    .stage-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; position: relative; overflow: hidden; }
-    .slide-canvas { width: 100%; max-width: 960px; aspect-ratio: 16/9; background: #fff; border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
-    .slide-canvas img { width: 100%; height: 100%; object-fit: contain; }
-    .canvas-pagination { position: absolute; bottom: 32px; display: flex; align-items: center; gap: 12px; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); border: 1px solid var(--card-border); padding: 6px 16px; border-radius: 999px; }
+    /* Slide List Nav */
+    .slide-list-nav { margin-top: 14px; border-top: 1px solid var(--v54-border); padding-top: 12px; }
+    .slide-nav-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--v54-text-secondary);
+      border: 1px solid transparent;
+      transition: background-color 150ms var(--v54-ease-apple), color 150ms var(--v54-ease-apple);
+    }
+    .slide-nav-item:hover { background: var(--v54-subtle-alpha); color: var(--v54-text); }
+    .slide-nav-item.active {
+      background: var(--v54-subtle);
+      border-color: var(--v54-border-strong);
+      color: var(--v54-accent);
+      font-weight: 600;
+    }
 
-    /* Progress & Terminal Drawer */
-    .terminal-box { height: 160px; background: #030712; border-top: 1px solid var(--card-border); padding: 12px 16px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; color: #a1a1aa; overflow-y: auto; line-height: 1.6; }
+    /* Center Stage & Execution */
+    .col-stage {
+      background: var(--v54-card);
+      border: 1px solid var(--v54-border);
+      border-radius: 22px;
+      box-shadow: var(--v54-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .stage-action-bar {
+      padding: 11px 18px;
+      background: var(--v54-subtle-alpha);
+      border-bottom: 1px solid var(--v54-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-generate {
+      background: var(--v54-accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 14px rgba(8, 102, 255, 0.25);
+      transition: transform 150ms var(--v54-ease-spring), background-color 150ms var(--v54-ease-apple);
+    }
+    .btn-generate:hover { background: var(--v54-accent-hover); transform: translateY(-1px); }
+    .btn-generate:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .stage-view {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px 10px;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      background: var(--v54-bg);
+    }
+    .slide-canvas {
+      width: 100%;
+      max-width: 920px;
+      max-height: calc(100% - 102px);
+      aspect-ratio: 16 / 9;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid var(--v54-border-strong);
+      box-shadow: var(--v54-shadow-lg);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide-canvas img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .canvas-pagination {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--v54-glass-elevated);
+      backdrop-filter: var(--v54-glass-blur);
+      -webkit-backdrop-filter: var(--v54-glass-blur);
+      border: 1px solid var(--v54-glass-border);
+      box-shadow: var(--v54-shadow-md), var(--v54-specular-top);
+      padding: 5px 12px;
+      border-radius: 9999px;
+    }
+
+    /* Slide Filmstrip Carousel & Deck Card Grid in Studio */
+    .filmstrip-wrap {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .filmstrip-track {
+      flex: 1;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 2px;
+    }
+    .filmstrip-track::-webkit-scrollbar { display: none; }
+    .filmstrip-thumb {
+      flex: 0 0 104px;
+      border-radius: 9px;
+      background: var(--v54-card);
+      border: 2px solid var(--v54-border);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 150ms var(--v54-ease-spring), border-color 150ms var(--v54-ease-apple);
+    }
+    .filmstrip-thumb:hover { transform: translateY(-2px); border-color: var(--v54-border-strong); }
+    .filmstrip-thumb.active { border-color: var(--v54-accent); box-shadow: 0 0 0 2px var(--v54-accent-soft); }
+    .filmstrip-thumb-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .filmstrip-thumb-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .filmstrip-thumb-meta { padding: 3px 5px; font-size: 9.5px; font-weight: 600; color: var(--v54-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .filmstrip-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      border: 1px solid var(--v54-glass-border);
+      background: var(--v54-glass-elevated);
+      backdrop-filter: var(--v54-glass-blur);
+      -webkit-backdrop-filter: var(--v54-glass-blur);
+      color: var(--v54-text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .studio-deck-grid {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--v54-bg);
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      align-content: start;
+    }
+    .studio-deck-grid.is-open { display: grid; }
+    .deck-card {
+      background: var(--v54-card);
+      border: 1px solid var(--v54-border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--v54-shadow-sm);
+      transition: transform 180ms var(--v54-ease-spring), box-shadow 180ms var(--v54-ease-apple), border-color 150ms var(--v54-ease-apple);
+    }
+    .deck-card:hover { transform: translateY(-2px); box-shadow: var(--v54-shadow-md); border-color: var(--v54-border-strong); }
+    .deck-card.active { border-color: var(--v54-accent); box-shadow: 0 0 0 2px var(--v54-accent-soft); }
+    .deck-card-thumb { width: 100%; aspect-ratio: 16 / 9; background: #FFFFFF; border-bottom: 1px solid var(--v54-border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .deck-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .deck-card-body { padding: 10px 12px; }
+    .deck-card-num { font-family: var(--v54-font-mono); font-size: 10.5px; font-weight: 700; color: var(--v54-accent); }
+    .deck-card-title { font-size: 12.5px; font-weight: 700; color: var(--v54-text); margin-top: 3px; line-height: 1.35; }
+
+    /* macOS Traffic-Light Terminal Drawer */
+    .v54-terminal {
+      background: var(--v54-term-bg);
+      border-top: 1px solid var(--v54-border);
+      color: var(--v54-term-text);
+      display: flex;
+      flex-direction: column;
+    }
+    .v54-terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      background: var(--v54-term-bar);
+      border-bottom: 1px solid var(--v54-term-border);
+    }
+    .v54-traffic-lights { display: inline-flex; align-items: center; gap: 7px; }
+    .v54-traffic-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v54-traffic-dot--red { background: #FF5F56; }
+    .v54-traffic-dot--amber { background: #FFBD2E; }
+    .v54-traffic-dot--green { background: #27C93F; }
+    .v54-terminal-title { font-family: var(--v54-font-mono); font-size: 11px; color: var(--v54-term-muted); }
+    .terminal-box {
+      height: 118px;
+      padding: 10px 14px;
+      font-family: var(--v54-font-mono);
+      font-size: 11px;
+      color: var(--v54-term-text);
+      overflow-y: auto;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
     .terminal-box .term-log { margin-bottom: 2px; }
-    .progress-strip { height: 4px; background: #1e293b; width: 100%; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #347785); width: 0%; transition: width 0.3s ease; }
+    .progress-strip { height: 4px; background: var(--v54-subtle); width: 100%; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--v54-accent), #0EA5E9); width: 0%; transition: width 0.3s ease; }
 
-    /* Column 3: Quality Gate & Slide Inspector */
-    .col-inspector { background: #0e1626; border-left: 1px solid var(--card-border); display: flex; flex-direction: column; overflow: hidden; }
-    .audit-card { background: #131b2e; border: 1px solid var(--card-border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
-    .audit-title { font-size: 13px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .audit-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; color: var(--text-muted); }
-    .audit-row span:last-child { font-weight: 600; color: #cbd5e1; }
-    .badge-pass { color: #10b981; font-weight: bold; }
+    /* Audit Card */
+    .audit-card {
+      background: var(--v54-card);
+      border: 1px solid var(--v54-border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 14px;
+      box-shadow: var(--v54-shadow-xs);
+    }
+    .audit-title { font-size: 12.5px; font-weight: 700; color: var(--v54-text); display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .audit-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; color: var(--v54-text-secondary); }
+    .audit-row span:last-child { font-weight: 600; color: var(--v54-text); font-variant-numeric: tabular-nums; }
+    .badge-pass { color: var(--v54-green-ink) !important; font-weight: 700; }
 
-    /* Mode Switcher */
-    .mode-switch-container { display: flex; align-items: center; background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; padding: 3px; gap: 4px; }
-    .mode-tab-btn { background: transparent; border: none; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 6px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
-    .mode-tab-btn:hover { color: #fff; }
-    .mode-tab-btn.active { background: #1e293b; color: #38bdf8; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+    /* Reference Drop Box */
+    .ref-box {
+      background: var(--v54-card);
+      border: 1.5px dashed var(--v54-accent-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .ref-empty {
+      text-align: center;
+      padding: 12px 6px;
+      cursor: pointer;
+      background: var(--v54-subtle-alpha);
+      border-radius: 10px;
+    }
+    .ref-empty:hover { background: var(--v54-subtle-hover); }
 
     /* Wizard Container Layout */
-    .wizard-view { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #070a12; }
-    .wizard-steps-bar { background: #0f172a; border-bottom: 1px solid var(--card-border); padding: 12px 32px; display: flex; align-items: center; justify-content: center; gap: 32px; }
-    .wiz-step-node { display: flex; align-items: center; gap: 10px; cursor: pointer; opacity: 0.5; transition: all 0.2s; }
-    .wiz-step-node.active { opacity: 1; }
-    .wiz-step-node.completed { opacity: 0.9; }
-    .wiz-step-circle { width: 26px; height: 26px; border-radius: 50%; background: #1e293b; border: 2px solid #475569; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: #fff; }
-    .wiz-step-node.active .wiz-step-circle { background: var(--primary); border-color: #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.5); }
-    .wiz-step-node.completed .wiz-step-circle { background: #10b981; border-color: #10b981; }
-    .wiz-step-label { font-size: 12px; font-weight: 600; color: #cbd5e1; }
-    .wiz-step-node.active .wiz-step-label { color: #38bdf8; }
-    .wiz-step-arrow { color: #475569; font-size: 12px; }
+    .wizard-view { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: var(--v54-bg); }
+    .wizard-steps-bar {
+      background: var(--v54-card-translucent);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border-bottom: 1px solid var(--v54-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .wiz-step-node { display: flex; align-items: center; gap: 9px; cursor: pointer; opacity: 0.52; transition: opacity 180ms var(--v54-ease-apple); }
+    .wiz-step-node.active, .wiz-step-node.completed { opacity: 1; }
+    .wiz-step-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--v54-subtle);
+      border: 1.5px solid var(--v54-border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--v54-text);
+    }
+    .wiz-step-node.active .wiz-step-circle { background: var(--v54-accent); border-color: var(--v54-accent); color: #FFFFFF; }
+    .wiz-step-node.completed .wiz-step-circle { background: var(--v54-green); border-color: var(--v54-green); color: #FFFFFF; }
+    .wiz-step-label { font-size: 12.5px; font-weight: 600; color: var(--v54-text-secondary); }
+    .wiz-step-node.active .wiz-step-label { color: var(--v54-text); }
+    .wiz-step-arrow { color: var(--v54-text-muted); font-size: 12px; }
 
-    .wizard-content { flex: 1; overflow-y: auto; padding: 24px 32px; display: flex; justify-content: center; }
-    .wizard-card { width: 100%; max-width: 960px; background: #0e1626; border: 1px solid var(--card-border); border-radius: 12px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: flex; flex-direction: column; }
-    .wiz-card-title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
-    .wiz-card-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+    .wizard-content { flex: 1; overflow-y: auto; padding: 24px; display: flex; justify-content: center; align-items: flex-start; }
+    .wizard-card {
+      width: 100%;
+      max-width: 960px;
+      background: var(--v54-card);
+      border: 1px solid var(--v54-border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--v54-shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+    .wiz-card-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--v54-text); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .wiz-card-desc { font-size: 13px; color: var(--v54-text-secondary); margin-bottom: 18px; line-height: 1.55; }
 
-    .wiz-upload-box { border: 2px dashed #38bdf8; border-radius: 10px; padding: 32px; text-align: center; background: rgba(56, 189, 248, 0.03); cursor: pointer; transition: all 0.2s; margin-bottom: 16px; }
-    .wiz-upload-box:hover { background: rgba(56, 189, 248, 0.08); border-color: #7dd3fc; }
+    .wiz-upload-box {
+      border: 2px dashed var(--v54-accent-border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      background: var(--v54-accent-soft);
+      cursor: pointer;
+      transition: background-color 180ms var(--v54-ease-apple), border-color 180ms var(--v54-ease-apple);
+      margin-bottom: 14px;
+    }
+    .wiz-upload-box:hover { border-color: var(--v54-accent); }
 
-    .wiz-alert { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 12px 16px; font-size: 12px; color: #34d399; margin-bottom: 16px; line-height: 1.5; display: flex; align-items: center; gap: 10px; }
-    .wiz-alert.info { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.3); color: #38bdf8; }
+    .wiz-alert {
+      background: var(--v54-green-soft);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 12.5px;
+      color: var(--v54-green-ink);
+      margin-bottom: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wiz-alert.info { background: var(--v54-accent-soft); color: var(--v54-accent); }
 
-    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-    .preset-card { background: #131b2e; border: 2px solid var(--card-border); border-radius: 10px; padding: 16px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; gap: 8px; }
-    .preset-card:hover { border-color: #475569; transform: translateY(-2px); }
-    .preset-card.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.08); box-shadow: 0 0 16px rgba(56,189,248,0.2); }
-    .preset-card-title { font-size: 14px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
-    .preset-card-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; flex: 1; }
-    .preset-card-badge { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.06); color: #cbd5e1; align-self: flex-start; }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .preset-card {
+      background: var(--v54-subtle-alpha);
+      border: 1.5px solid var(--v54-border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 180ms var(--v54-ease-spring), border-color 150ms var(--v54-ease-apple), background-color 150ms var(--v54-ease-apple);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .preset-card:hover { border-color: var(--v54-border-strong); transform: translateY(-2px); }
+    .preset-card.active { border-color: var(--v54-accent); background: var(--v54-accent-soft); box-shadow: var(--v54-shadow-sm); }
+    .preset-card-title { font-size: 14px; font-weight: 700; color: var(--v54-text); display: flex; align-items: center; gap: 7px; }
+    .preset-card-desc { font-size: 12px; color: var(--v54-text-secondary); line-height: 1.5; flex: 1; }
+    .preset-card-badge { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 9999px; background: var(--v54-card); border: 1px solid var(--v54-border); color: var(--v54-text-secondary); align-self: flex-start; }
 
-    .wizard-footer { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; }
-    .btn-wiz-next { background: linear-gradient(135deg, #0284c7, #347785); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(2,132,199,0.3); transition: all 0.15s; }
-    .btn-wiz-next:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-wiz-prev { background: #1e293b; border: 1px solid var(--card-border); color: #cbd5e1; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .btn-wiz-prev:hover { background: #334155; }
+    .wizard-footer { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--v54-border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .btn-wiz-next {
+      background: var(--v54-accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(8, 102, 255, 0.24);
+      transition: transform 150ms var(--v54-ease-spring), background-color 150ms var(--v54-ease-apple);
+    }
+    .btn-wiz-next:hover { background: var(--v54-accent-hover); transform: translateY(-1px); }
+    .btn-wiz-prev {
+      background: var(--v54-subtle);
+      border: 1px solid var(--v54-border);
+      color: var(--v54-text);
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-wiz-prev:hover { background: var(--v54-subtle-hover); }
 
-    .wiz-slide-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
-    .wiz-slide-pill { padding: 4px 10px; border-radius: 4px; font-size: 11px; background: #131b2e; border: 1px solid var(--card-border); color: #cbd5e1; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
-    .wiz-slide-pill:hover { border-color: #475569; }
-    .wiz-slide-pill.active { background: var(--primary); border-color: #38bdf8; color: #fff; font-weight: bold; }
+    .wiz-slide-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .wiz-slide-pill {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--v54-subtle);
+      border: 1px solid var(--v54-border);
+      color: var(--v54-text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wiz-slide-pill.active { background: var(--v54-pill-ink); border-color: transparent; color: var(--v54-pill-ink-text); }
+
+    /* Evidence Drawer Modal */
+    .v54-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--v54-backdrop-scrim);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .v54-modal-backdrop.is-open { display: flex; }
+    .v54-modal-sheet {
+      width: min(100%, 880px);
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--v54-glass-elevated);
+      backdrop-filter: var(--v54-glass-blur);
+      -webkit-backdrop-filter: var(--v54-glass-blur);
+      border: 1px solid var(--v54-glass-border);
+      box-shadow: var(--v54-shadow-lg), var(--v54-specular-top);
+    }
+    .v54-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--v54-border);
+    }
+    .v54-modal-body { flex: 1; overflow-y: auto; padding: 18px 22px; }
+    .evidence-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--v54-card);
+      border: 1px solid var(--v54-border);
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 1180px) {
+      .studio-body { grid-template-columns: 280px minmax(0, 1fr); }
+      .col-inspector { display: none; }
+    }
+    @media (max-width: 860px) {
+      .studio-body { grid-template-columns: 1fr; }
+      .col-variables { display: none; }
+      .preset-grid { grid-template-columns: 1fr; }
+      .asset-pill, .brand-sub { display: none; }
+      .btn-header, .v54-seg-btn { min-height: 40px; }
+    }
   </style>
 </head>
 <body>
-  <!-- Hidden file inputs for uploads -->
   <input type="file" id="outlineFileInput" accept=".docx,.md,.txt,.json" style="display:none;" onchange="handleOutlineUpload(event)">
   <input type="file" id="tplFileInput" accept=".pptx" style="display:none;" onchange="handleTemplateUpload(event)">
   <input type="file" id="pptxFileInput" accept=".pptx" style="display:none;" onchange="handlePptxUpload(event)">
   <input type="file" id="slideRefFileInput" accept="image/*" style="display:none;" onchange="handleSlideRefUpload(event)">
 
-  <!-- Header -->
-  <header>
+  <!-- Frosted Keynote-Style Top Bar -->
+  <header class="keynote-topbar">
     <div class="brand">
-      <span class="brand-logo">TRAEWORK</span>
+      <span class="brand-logo">via54Lab</span>
       <div>
-        <div class="brand-title">MedSlide Pro Studio <span style="font-size: 11px; background: #0d9488; color: #ffffff; padding: 2px 6px; border-radius: 4px; font-weight: bold;">v3.0 算法增强版</span></div>
-        <div class="brand-sub">医学演示文稿自动化生产与全变量控制工作台 · <span style="color: #2dd4bf; font-weight: 600;">🧠 Flexbox弹性盒 + Knuth-Plass微排版 + 视网膜几何校验引擎已激活</span></div>
+        <div class="brand-title">via54MedSlide Studio <span class="brand-version">v3.0 Liquid Glass</span></div>
+        <div class="brand-sub">Flexbox 弹性盒 + Knuth-Plass 微排版 + 视网膜几何校验</div>
       </div>
     </div>
 
-    <!-- Dual Mode Switcher -->
-    <div class="mode-switch-container">
-      <button class="mode-tab-btn active" id="tabWizard" onclick="switchMode('wizard')">🌱 新人引导模式 (Step-by-Step)</button>
-      <button class="mode-tab-btn" id="tabStudio" onclick="switchMode('studio')">🛠️ 专家熟练模式 (Pro Studio)</button>
+    <div class="mode-switch-container" role="tablist" aria-label="工作模式">
+      <button class="mode-tab-btn active" id="tabWizard" onclick="switchMode('wizard')">🌱 新人引导模式</button>
+      <button class="mode-tab-btn" id="tabStudio" onclick="switchMode('studio')">🛠️ 专家工作台 (Pro)</button>
     </div>
 
     <div class="status-group">
       <div class="asset-pill"><span class="dot" id="dotOutline"></span> <span id="labelOutline">大纲就绪</span></div>
       <div class="asset-pill"><span class="dot" id="dotTpl"></span> 模板就绪</div>
-      <div class="asset-pill"><span class="dot" id="dotRefs"></span> 36 篇中外权威文献</div>
-      <button class="btn-header" onclick="openPptx()">📂 在本地 PPT 中打开</button>
+      <div class="asset-pill"><span class="dot" id="dotRefs"></span> 36 篇权威文献</div>
+
+      <div class="v54-seg" role="group" aria-label="主题切换">
+        <button class="v54-seg-btn" id="themeLightBtn" onclick="setTheme('light')">☀ 浅色</button>
+        <button class="v54-seg-btn" id="themeDarkBtn" onclick="setTheme('dark')">☾ 深色</button>
+      </div>
+
+      <button class="btn-header" onclick="openEvidenceModal()">📚 循证巡检</button>
+      <button class="btn-header" onclick="openPptx()">📂 本地打开</button>
       <button class="btn-header btn-primary" onclick="downloadPptx()">💾 下载文稿</button>
     </div>
   </header>
@@ -891,7 +1625,6 @@ def get_studio_html() -> str:
 
   <!-- Wizard Container (Default Active for Beginners) -->
   <div id="wizardContainer" class="wizard-view">
-    <!-- Wizard Steps Bar -->
     <div class="wizard-steps-bar">
       <div class="wiz-step-node active" id="stepNode1" onclick="goToWizStep(1)">
         <div class="wiz-step-circle">1</div>
@@ -914,21 +1647,20 @@ def get_studio_html() -> str:
       </div>
     </div>
 
-    <!-- Wizard Content -->
     <div class="wizard-content">
-      <!-- Step 1: Upload Outline -->
+      <!-- Step 1 -->
       <div class="wizard-card" id="wizStepCard1">
         <div class="wiz-card-title"><span>📄 第一步：上传文档大纲 / 故事线</span></div>
         <div class="wiz-card-desc">上传您的研究故事线、临床指南或发言要点，系统将智能提取核心论据，全自动重构成 25 页标准化专业医学幻灯结构。</div>
 
         <div class="wiz-upload-box" onclick="document.getElementById('outlineFileInput').click()">
-          <div style="font-size: 40px; margin-bottom: 8px;">📑</div>
-          <div style="font-size: 15px; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">点击上传 Word 文档大纲或故事线 (.docx, .md, .txt)</div>
-          <div style="font-size: 12px; color: var(--text-muted);">支持直接拖入文件，或点击选择本地文件</div>
+          <div style="font-size: 36px; margin-bottom: 8px;">📑</div>
+          <div style="font-size: 15px; font-weight: 700; color: var(--v54-accent); margin-bottom: 4px;">点击上传 Word 文档大纲或故事线 (.docx, .md, .txt)</div>
+          <div style="font-size: 12px; color: var(--v54-text-secondary);">支持直接拖入文件，或点击选择本地文件</div>
         </div>
 
         <div style="display: flex; gap: 10px; margin-bottom: 16px;">
-          <button class="btn-header" style="flex: 1; padding: 10px; border-color: #f59e0b; color: #fbbf24;" onclick="loadSampleOutline()">
+          <button class="btn-header btn-amber" style="flex: 1; padding: 10px;" onclick="loadSampleOutline()">
             ⚡ 一键载入内置优秀故事线 (《9.9_儿童及青少年哮喘全程管理.docx》)
           </button>
         </div>
@@ -937,22 +1669,22 @@ def get_studio_html() -> str:
           <span>✅</span>
           <div style="flex: 1;">
             <strong>文档大纲已自动解析并重构为 25 页学术汇报结构！</strong><br>
-            <span id="wizOutlineAlertText" style="font-size: 11px; opacity: 0.9;">系统已提取核心观点并更新所有幻灯标题与要点。您可以点击下一步选择模板，也可以随时在第三步对文字进行微调。</span>
+            <span id="wizOutlineAlertText" style="font-size: 11.5px; opacity: 0.9;">系统已提取核心观点并更新所有幻灯标题与要点。您可以点击下一步选择模板，也可以随时在第三步对文字进行微调。</span>
           </div>
         </div>
 
         <div style="margin-bottom: 16px;">
-          <div style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">当前绑定大纲摘要:</div>
-          <div id="wizOutlineSummary" style="background: #090d16; border: 1px solid var(--card-border); border-radius: 6px; padding: 12px; font-size: 11px; color: #cbd5e1; max-height: 140px; overflow-y: auto; line-height: 1.6; white-space: pre-wrap; font-family: monospace;">尚未上传大纲，请上传或载入样本大纲。</div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--v54-text-muted); margin-bottom: 6px;">当前绑定大纲摘要:</div>
+          <div id="wizOutlineSummary" class="mono-chip" style="max-height: 140px; overflow-y: auto; line-height: 1.6; white-space: pre-wrap;">尚未上传大纲，请上传或载入样本大纲。</div>
         </div>
 
         <div class="wizard-footer">
-          <div style="font-size: 12px; color: var(--text-muted);">支持格式：Word (.docx)、Markdown (.md)、纯文本 (.txt)、JSON</div>
+          <div style="font-size: 12px; color: var(--v54-text-muted);">支持格式：Word (.docx)、Markdown (.md)、纯文本 (.txt)、JSON</div>
           <button class="btn-wiz-next" onclick="goToWizStep(2)">下一步：选择场景与模板 ➔</button>
         </div>
       </div>
 
-      <!-- Step 2: Choose Preset & Template -->
+      <!-- Step 2 -->
       <div class="wizard-card" id="wizStepCard2" style="display: none;">
         <div class="wiz-card-title"><span>🎨 第二步：选择学术场景预设与母模板</span></div>
         <div class="wiz-card-desc">选择最适合您当前汇报场合的风格预设。系统会自动配置统计深度、论证结构与匹配的大模型。</div>
@@ -960,41 +1692,35 @@ def get_studio_html() -> str:
         <div class="preset-grid">
           <div class="preset-card active" id="wizPresetCardAcademic" onclick="selectWizPreset('academic-defense')">
             <div class="preset-card-title"><span>🎓 国家级学术答辩版</span></div>
-            <div class="preset-card-desc">
-              采用 DeepSeek-v4-flash 驱动。高密度硬核统计检验指标（95% CI、HR、p 值）、国际多中心 RCT 严格论证链条。
-            </div>
+            <div class="preset-card-desc">采用 DeepSeek-v4-flash 驱动。高密度硬核统计检验指标（95% CI、HR、p 值）、国际多中心 RCT 严格论证链条。</div>
             <div class="preset-card-badge">推荐场景：硕博答辩 / 国自然汇报 / 学会特邀</div>
           </div>
 
           <div class="preset-card" id="wizPresetCardTraining" onclick="selectWizPreset('clinical-training')">
             <div class="preset-card-title"><span>🏥 临床指南培训版</span></div>
-            <div class="preset-card-desc">
-              采用 MiniMax-M3 驱动。宏观临床叙事、四段式阶梯管理逻辑、规范化诊疗流程与处方决策要点。
-            </div>
+            <div class="preset-card-desc">采用 MiniMax-M3 驱动。宏观临床叙事、四段式阶梯管理逻辑、规范化诊疗流程与处方决策要点。</div>
             <div class="preset-card-badge">推荐场景：科室大查房 / 继续医学教育 / 基层巡讲</div>
           </div>
 
           <div class="preset-card" id="wizPresetCardRapid" onclick="selectWizPreset('rapid-overview')">
             <div class="preset-card-title"><span>⚡ 科室晨会极速版</span></div>
-            <div class="preset-card-desc">
-              基准方案直出。秒级直出，提炼指南核心推荐意见与用药金标准，图文并茂，高效汇报。
-            </div>
+            <div class="preset-card-desc">基准方案直出。秒级直出，提炼指南核心推荐意见与用药金标准，图文并茂，高效汇报。</div>
             <div class="preset-card-badge">推荐场景：晨间早会 / 5分钟急症交班</div>
           </div>
         </div>
 
-        <div style="background: #131b2e; border: 1px solid var(--card-border); border-radius: 8px; padding: 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;">
+        <div class="surface-card" style="display: flex; align-items: center; justify-content: space-between; gap: 14px;">
           <div>
-            <div style="font-size: 12px; font-weight: 700; color: #fff;">🎨 幻灯版式母模板</div>
-            <div style="font-size: 11px; color: var(--text-muted);" id="wizTemplateInfo">当前使用：系统默认高规格学术模板 (内置母版排版)</div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--v54-text);">🎨 幻灯版式母模板</div>
+            <div style="font-size: 12px; color: var(--v54-text-secondary);" id="wizTemplateInfo">当前使用：系统默认高规格学术模板 (内置母版排版)</div>
           </div>
-          <button class="btn-header" style="border-color: #38bdf8; color: #38bdf8;" onclick="document.getElementById('tplFileInput').click()">上传自定义 PPT 模板 (.pptx)</button>
+          <button class="btn-header" onclick="document.getElementById('tplFileInput').click()">上传自定义 PPT 模板 (.pptx)</button>
         </div>
 
-        <div style="background: #131b2e; border: 1px solid var(--card-border); border-radius: 8px; padding: 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+        <div class="surface-card" style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
           <div>
-            <div style="font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 2px;">🔤 演示文稿排版字体 (Typography)</div>
-            <div style="font-size: 11px; color: var(--text-muted);">统一全篇幻灯主副标题、要点与文献引用的中英文排版字体族</div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--v54-text); margin-bottom: 2px;">🔤 演示文稿排版字体 (Typography)</div>
+            <div style="font-size: 12px; color: var(--v54-text-secondary);">统一全篇幻灯主副标题、要点与文献引用的中英文排版字体族</div>
           </div>
           <select class="form-select" id="wizFontSelect" style="max-width: 280px;" onchange="onFontChange(this.value)">
             <option value="微软雅黑">微软雅黑 (Microsoft YaHei - 推荐/全平台兼容)</option>
@@ -1015,33 +1741,31 @@ def get_studio_html() -> str:
         </div>
       </div>
 
-      <!-- Step 3: Review & Edit Slides -->
+      <!-- Step 3 -->
       <div class="wizard-card" id="wizStepCard3" style="display: none;">
         <div class="wiz-card-title">
           <span>🔍 第三步：逐页内容快速审核与微调</span>
-          <span style="font-size: 12px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 2px 8px; border-radius: 4px; font-weight: normal;">已根据大纲智能生成全部 25 页内容</span>
+          <span class="brand-version">已根据大纲智能生成全部内容</span>
         </div>
         <div class="wiz-card-desc">系统已根据上传大纲自动重构每一页的标题、结论横幅、论据要点及文献标号。您可以直接点击任意页码进行快速文字微调。</div>
 
-        <!-- Slide Jump Bar -->
         <div class="wiz-slide-pills" id="wizSlidePills"></div>
 
-        <!-- Slide Reference Bar in Wizard -->
-        <div style="background: #111b2d; border: 1px dashed #38bdf8; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;">
+        <div class="ref-box" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <span style="font-size: 16px;">📸</span>
+            <span style="font-size: 18px;">📸</span>
             <div>
-              <div style="font-size: 12px; font-weight: 700; color: #38bdf8;">当前页排版视觉参考</div>
-              <div id="wizRefStatusText" style="font-size: 11px; color: #94a3b8;">支持直接粘贴截图 (Ctrl/Cmd+V) 或拖入图片自动解析匹配版式</div>
+              <div style="font-size: 12.5px; font-weight: 700; color: var(--v54-accent);">当前页排版视觉参考</div>
+              <div id="wizRefStatusText" style="font-size: 11.5px; color: var(--v54-text-secondary);">支持直接粘贴截图 (Ctrl/Cmd+V) 或拖入图片自动解析匹配版式</div>
             </div>
           </div>
           <div style="display: flex; gap: 8px;">
-            <button class="btn-header" style="font-size: 11px; padding: 4px 10px; border-color: #38bdf8; color: #38bdf8;" onclick="document.getElementById('slideRefFileInput').click()">📤 上传/更换参考图</button>
-            <button class="btn-header" id="wizBtnApplyRef" style="display:none; font-size: 11px; padding: 4px 10px; background: #0284c7; color: #fff;" onclick="applyRefLayout()">🤖 套用推荐版式</button>
+            <button class="btn-header" onclick="document.getElementById('slideRefFileInput').click()">📤 上传/更换参考图</button>
+            <button class="btn-header btn-primary" id="wizBtnApplyRef" style="display:none;" onclick="applyRefLayout()">🤖 套用推荐版式</button>
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
           <div class="form-group">
             <label>当前幻灯页面标题 (Title)</label>
             <input class="form-input" id="wizSlideTitle" onchange="onWizTitleChange()">
@@ -1054,13 +1778,13 @@ def get_studio_html() -> str:
 
         <div class="form-group">
           <label>核心论证要点 (Bullets - 支持 ^[N]^ 学术文献角标)</label>
-          <textarea class="form-input" id="wizSlideBullets" rows="6" onchange="onWizBulletsChange()"></textarea>
+          <textarea class="form-input" id="wizSlideBullets" rows="5" onchange="onWizBulletsChange()"></textarea>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 16px; margin-bottom: 16px;">
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 16px;">
           <div class="form-group">
             <label>引用文献标号 (Citations)</label>
-            <input class="form-input" id="wizSlideCites" readonly style="color: #94a3b8;">
+            <input class="form-input" id="wizSlideCites" readonly>
           </div>
           <div class="form-group">
             <label>学术脚注 (Footnote)</label>
@@ -1068,13 +1792,13 @@ def get_studio_html() -> str:
           </div>
         </div>
 
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
-          <div style="display: flex; gap: 8px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+          <div style="display: flex; gap: 8px; align-items: center;">
             <button class="btn-header" onclick="wizPrevSlide()">◀ 上一页</button>
             <button class="btn-header" onclick="wizNextSlide()">下一页 ▶</button>
-            <span style="font-size: 12px; color: var(--text-muted); align-self: center;" id="wizPageIndicator">第 1 / 25 页</span>
+            <span style="font-size: 12px; color: var(--v54-text-muted); font-family: var(--v54-font-mono);" id="wizPageIndicator">第 1 / 25 页</span>
           </div>
-          <button class="btn-header" style="color: #38bdf8; border-color: #38bdf8;" onclick="savePlan()">💾 保存当前修改</button>
+          <button class="btn-header" onclick="savePlan()">💾 保存当前修改</button>
         </div>
 
         <div class="wizard-footer">
@@ -1083,44 +1807,50 @@ def get_studio_html() -> str:
         </div>
       </div>
 
-      <!-- Step 4: Generate & Quality Gate -->
+      <!-- Step 4 -->
       <div class="wizard-card" id="wizStepCard4" style="display: none;">
         <div class="wiz-card-title"><span>🚀 第四步：交付生产与医学门禁审查</span></div>
         <div class="wiz-card-desc">一键启动渲染流水线，实时监控 25 页专业幻灯生产，自动化执行 AA+ 级医学质检门禁。</div>
 
-        <!-- Generate Action Card -->
-        <div style="background: #131b2e; border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;">
+        <div class="surface-card" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
           <div>
-            <div style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px;">准备就绪，一键生产 25 页高质量 PPTX</div>
-            <div style="font-size: 12px; color: var(--text-muted);" id="wizSummaryText">当前场景：国家级学术答辩版 | 驱动：DeepSeek-v4-flash | 模板：高规格学术母版</div>
+            <div style="font-size: 15px; font-weight: 700; color: var(--v54-text); margin-bottom: 4px;">准备就绪，一键生产 25 页高质量 PPTX</div>
+            <div style="font-size: 12px; color: var(--v54-text-secondary);" id="wizSummaryText">当前场景：国家级学术答辩版 | 驱动：DeepSeek-v4-flash | 模板：高规格学术母版</div>
           </div>
           <button class="btn-generate" id="wizBtnGen" onclick="triggerGenerate()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
             <span id="wizBtnGenText">立即开始生产 (Start Generation)</span>
           </button>
         </div>
 
-        <!-- Progress -->
-        <div style="margin-bottom: 16px;">
-          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">
+        <div style="margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--v54-text-secondary); margin-bottom: 6px;">
             <span id="wizProgressStage">生产状态：待启动</span>
-            <span id="wizProgressPercent">0%</span>
+            <span id="wizProgressPercent" style="font-family:var(--v54-font-mono);">0%</span>
           </div>
-          <div class="progress-strip" style="border-radius: 4px; overflow: hidden; height: 6px;">
+          <div class="progress-strip" style="border-radius: 9999px; overflow: hidden; height: 6px;">
             <div class="progress-fill" id="wizProgressFill"></div>
           </div>
         </div>
 
-        <!-- Terminal Logs -->
-        <div class="terminal-box" id="wizTermLogs" style="height: 120px; border-radius: 6px; margin-bottom: 20px;">
-          <div class="term-log" style="color: #38bdf8;">流水线待命。点击上方按钮开始生产。</div>
+        <div class="v54-terminal" style="border-radius: 14px; border: 1px solid var(--v54-term-border); margin-bottom: 18px;">
+          <div class="v54-terminal-bar">
+            <div class="v54-traffic-lights" aria-hidden="true">
+              <span class="v54-traffic-dot v54-traffic-dot--red"></span>
+              <span class="v54-traffic-dot v54-traffic-dot--amber"></span>
+              <span class="v54-traffic-dot v54-traffic-dot--green"></span>
+            </div>
+            <span class="v54-terminal-title">via54medslide-pipeline</span>
+          </div>
+          <div class="terminal-box" id="wizTermLogs" style="height: 118px;">
+            <div class="term-log">流水线待命。点击上方按钮开始生产。</div>
+          </div>
         </div>
 
-        <!-- Quality Gate & Results -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;">
           <div class="audit-card" style="margin-bottom: 0;">
             <div class="audit-title">
-              <span style="color: #10b981;">●</span>
+              <span style="color: var(--v54-green);">●</span>
               <span id="wizAuditGrade">医学质量门禁评级: AA+</span>
             </div>
             <div class="audit-row"><span>总幻灯规模:</span> <span id="wizAuditSlides">25 页标准化全案</span></div>
@@ -1129,17 +1859,17 @@ def get_studio_html() -> str:
             <div class="audit-row"><span>配图去重检验:</span> <span class="badge-pass" id="wizAuditImages">0 重复配图</span></div>
           </div>
 
-          <div style="background: #131b2e; border: 1px solid var(--card-border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 10px;">
-            <div style="font-size: 13px; font-weight: 700; color: #fff;">🎉 产出文稿交付与审查</div>
-            <button class="btn-header" onclick="openPptx()" style="padding: 10px; border-color: #38bdf8; color: #38bdf8; font-weight: 700;">📂 在本地 PPT 中打开演示文稿</button>
-            <button class="btn-header btn-primary" onclick="downloadPptx()" style="padding: 10px; font-weight: 700;">💾 下载 PPTX 文稿文件</button>
-            <button class="btn-header" onclick="switchMode('studio')" style="font-size: 11px; color: var(--text-muted);">🛠️ 切换至专家模式深度微调</button>
+          <div class="surface-card" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--v54-text);">🎉 产出文稿交付与审查</div>
+            <button class="btn-header" onclick="openPptx()" style="padding: 10px;">📂 在本地 PPT 中打开演示文稿</button>
+            <button class="btn-header btn-primary" onclick="downloadPptx()" style="padding: 10px;">💾 下载 PPTX 文稿文件</button>
+            <button class="btn-header" onclick="switchMode('studio')">🛠️ 切换至专家模式深度微调</button>
           </div>
         </div>
 
         <div class="wizard-footer">
           <button class="btn-wiz-prev" onclick="goToWizStep(3)">◀ 上一步修改内容</button>
-          <button class="btn-header" onclick="openPptx()" style="border-color: #10b981; color: #34d399;">✅ 生产交付完毕</button>
+          <button class="btn-header" onclick="openPptx()">✅ 生产交付完毕</button>
         </div>
       </div>
     </div>
@@ -1151,34 +1881,30 @@ def get_studio_html() -> str:
     <div class="col-variables">
       <div class="panel-header">
         <span>⚙️ 控制变量面板 (VARIABLES)</span>
-        <button class="btn-header" style="padding: 2px 8px;" onclick="savePlan()">保存修改</button>
+        <button class="btn-header" style="padding: 3px 10px; font-size: 11px;" onclick="savePlan()">保存修改</button>
       </div>
       <div class="panel-scroll">
-        <!-- Asset Management Card -->
-        <div class="asset-card" style="background: #131b2e; border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-          <div style="font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
+        <div class="surface-card">
+          <div style="font-size: 11px; font-weight: 700; color: var(--v54-accent); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
             <span>📂 幻灯生产资产库 (ASSETS)</span>
-            <span class="badge-pass" id="assetStatusBadge" style="font-size: 10px;">已就绪</span>
+            <span class="badge-pass" id="assetStatusBadge" style="font-size: 10.5px;">已就绪</span>
           </div>
-          <!-- Outline item -->
           <div style="margin-bottom: 8px;">
-            <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size: 11px; color: var(--v54-text-muted); margin-bottom: 4px; display:flex; justify-content:space-between; align-items:center;">
               <span>📝 绑定文稿大纲/故事线:</span>
-              <a href="javascript:void(0)" onclick="toggleOutlinePreview()" style="color:#38bdf8; text-decoration:none; font-size:10px;">查看摘要 ▾</a>
+              <a href="javascript:void(0)" onclick="toggleOutlinePreview()" style="color:var(--v54-accent); text-decoration:none; font-size:10.5px; font-weight:600;">查看摘要 ▾</a>
             </div>
-            <div id="activeOutlineName" style="font-size: 11px; color: #fbbf24; background: #090d16; padding: 6px 8px; border-radius: 4px; word-break: break-all; border: 1px solid var(--card-border); font-family: monospace;">未绑定大纲</div>
-            <div id="outlinePreviewBox" style="display:none; margin-top:6px; font-size:10px; color:#cbd5e1; background:#060911; padding:8px; border-radius:4px; max-height:110px; overflow-y:auto; line-height:1.5; border:1px dashed #334155; white-space:pre-wrap;"></div>
+            <div id="activeOutlineName" class="mono-chip">未绑定大纲</div>
+            <div id="outlinePreviewBox" class="mono-chip" style="display:none; margin-top:6px; font-size:10.5px; max-height:110px; overflow-y:auto; line-height:1.5; white-space:pre-wrap;"></div>
           </div>
-          <!-- Template item -->
           <div style="margin-bottom: 10px;">
-            <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">🎨 绑定版式母模板:</div>
-            <div id="activeTemplateName" style="font-size: 11px; color: #38bdf8; background: #090d16; padding: 6px 8px; border-radius: 4px; word-break: break-all; border: 1px solid var(--card-border); font-family: monospace;">系统默认高规模板</div>
+            <div style="font-size: 11px; color: var(--v54-text-muted); margin-bottom: 4px;">🎨 绑定版式母模板:</div>
+            <div id="activeTemplateName" class="mono-chip">系统默认高规模板</div>
           </div>
-          <!-- Buttons 3-columns -->
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
-            <button class="btn-header" style="text-align: center; font-size: 10px; padding: 6px 2px; border-color: #f59e0b; color: #fbbf24;" onclick="document.getElementById('outlineFileInput').click()">📝 上传大纲</button>
-            <button class="btn-header" style="text-align: center; font-size: 10px; padding: 6px 2px; border-color: #38bdf8; color: #38bdf8;" onclick="document.getElementById('tplFileInput').click()">🎨 更换模板</button>
-            <button class="btn-header" style="text-align: center; font-size: 10px; padding: 6px 2px; border-color: #10b981; color: #34d399;" onclick="document.getElementById('pptxFileInput').click()">📑 审查PPT</button>
+            <button class="btn-header btn-amber" style="font-size: 11px; padding: 6px 4px;" onclick="document.getElementById('outlineFileInput').click()">📝 大纲</button>
+            <button class="btn-header" style="font-size: 11px; padding: 6px 4px;" onclick="document.getElementById('tplFileInput').click()">🎨 模板</button>
+            <button class="btn-header" style="font-size: 11px; padding: 6px 4px;" onclick="document.getElementById('pptxFileInput').click()">📑 审查</button>
           </div>
         </div>
 
@@ -1206,7 +1932,7 @@ def get_studio_html() -> str:
           <label>主视觉基调色</label>
           <div class="color-picker-row">
             <input type="color" class="color-swatch" id="varColor" onchange="onColorChange(this.value)">
-            <input class="form-input" id="varColorHex" style="flex:1;" onchange="onColorHexChange(this.value)">
+            <input class="form-input" id="varColorHex" style="flex:1; font-family:var(--v54-font-mono);" onchange="onColorHexChange(this.value)">
           </div>
         </div>
         <div class="form-group">
@@ -1224,9 +1950,8 @@ def get_studio_html() -> str:
           </select>
         </div>
 
-        <!-- Slide List Nav -->
         <div class="slide-list-nav">
-          <label style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; display: block;">逐页列表 (25 SLIDES)</label>
+          <label style="font-size: 11px; font-weight: 700; color: var(--v54-text-muted); margin-bottom: 8px; display: block;">逐页列表 (SLIDES)</label>
           <div id="slideListContainer"></div>
         </div>
       </div>
@@ -1235,14 +1960,20 @@ def get_studio_html() -> str:
     <!-- Center Stage & Runner -->
     <div class="col-stage">
       <div class="stage-action-bar">
-        <div>
-          <div style="font-size: 13px; font-weight: 700; color: #fff;" id="currentSlideTitle">儿童及青少年哮喘全程管理</div>
-          <div style="font-size: 11px; color: var(--text-muted);" id="currentSlideType">Cover Slide</div>
+        <div style="min-width: 0;">
+          <div style="font-size: 13.5px; font-weight: 700; color: var(--v54-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="currentSlideTitle">儿童及青少年哮喘全程管理</div>
+          <div style="font-size: 11.5px; color: var(--v54-text-muted); font-family: var(--v54-font-mono);" id="currentSlideType">Cover Slide</div>
         </div>
-        <button class="btn-generate" id="btnGen" onclick="triggerGenerate()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-          <span id="btnGenText">立即生成演示文稿 (Generate PPTX)</span>
-        </button>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="v54-seg" role="tablist" aria-label="画布视图">
+            <button class="v54-seg-btn is-active" id="studioStageTab" onclick="setStudioCanvasMode('stage')">Keynote 舞台</button>
+            <button class="v54-seg-btn" id="studioGridTab" onclick="setStudioCanvasMode('grid')">卡片概览</button>
+          </div>
+          <button class="btn-generate" id="btnGen" onclick="triggerGenerate()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span id="btnGenText">立即生成演示文稿 (Generate PPTX)</span>
+          </button>
+        </div>
       </div>
 
       <div class="progress-strip">
@@ -1250,26 +1981,43 @@ def get_studio_html() -> str:
       </div>
 
       <div class="stage-view" id="stageDropZone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)">
-        <!-- Drag & Drop Visual Overlay -->
-        <div id="dropOverlay" style="display: none; position: absolute; inset: 0; background: rgba(15, 23, 42, 0.92); z-index: 50; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed #38bdf8; border-radius: 8px; pointer-events: none;">
-          <div style="font-size: 48px; margin-bottom: 12px;">📑</div>
-          <div style="font-size: 16px; font-weight: bold; color: #fff;">松开鼠标，立即上传并审查 PPT</div>
-          <div style="font-size: 12px; color: #94a3b8; margin-top: 6px;">支持任意 .pptx 文件，系统将自动进行 AA+ 医学质量门禁审查</div>
+        <div id="dropOverlay" style="display: none; position: absolute; inset: 12px; background: var(--v54-glass-elevated); backdrop-filter: var(--v54-glass-blur); z-index: 50; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed var(--v54-accent); border-radius: 18px; pointer-events: none;">
+          <div style="font-size: 42px; margin-bottom: 10px;">📑</div>
+          <div style="font-size: 16px; font-weight: 700; color: var(--v54-text);">松开鼠标，立即上传并审查文件</div>
+          <div style="font-size: 12px; color: var(--v54-text-secondary); margin-top: 6px;">支持 .docx/.md 大纲、排版参考图或 .pptx 演示文稿</div>
         </div>
 
         <div class="slide-canvas">
           <img id="activeSlideImg" src="" alt="Slide Canvas Preview">
         </div>
+
         <div class="canvas-pagination">
-          <button class="btn-header" onclick="prevSlide()">◀ 上一页</button>
-          <span style="font-size: 12px; font-weight: bold; min-width: 60px; text-align: center;" id="pageText">01 / 25</span>
-          <button class="btn-header" onclick="nextSlide()">下一页 ▶</button>
+          <button class="btn-header" style="border-radius:9999px; padding:4px 12px;" onclick="prevSlide()">◀ 上一页</button>
+          <span style="font-size: 12px; font-weight: 700; min-width: 64px; text-align: center; font-family:var(--v54-font-mono);" id="pageText">01 / 25</span>
+          <button class="btn-header" style="border-radius:9999px; padding:4px 12px;" onclick="nextSlide()">下一页 ▶</button>
+        </div>
+
+        <div class="filmstrip-wrap">
+          <button class="filmstrip-arrow" onclick="scrollStudioFilmstrip(-1)" aria-label="向左滚动缩略图">◀</button>
+          <div class="filmstrip-track" id="studioFilmstripTrack"></div>
+          <button class="filmstrip-arrow" onclick="scrollStudioFilmstrip(1)" aria-label="向右滚动缩略图">▶</button>
         </div>
       </div>
 
-      <!-- Real-time Terminal Logs -->
-      <div class="terminal-box" id="termLogs">
-        <div class="term-log" style="color: #38bdf8;">TraeWork GUI 工作台就绪。点击顶部预设、上传模板或上传已有PPT即可开始全流程实测。</div>
+      <div class="studio-deck-grid" id="studioDeckGrid"></div>
+
+      <div class="v54-terminal">
+        <div class="v54-terminal-bar">
+          <div class="v54-traffic-lights" aria-hidden="true">
+            <span class="v54-traffic-dot v54-traffic-dot--red"></span>
+            <span class="v54-traffic-dot v54-traffic-dot--amber"></span>
+            <span class="v54-traffic-dot v54-traffic-dot--green"></span>
+          </div>
+          <span class="v54-terminal-title">studio-engine-logs</span>
+        </div>
+        <div class="terminal-box" id="termLogs">
+          <div class="term-log">via54MedSlide Studio 工作台就绪。点击顶部预设、上传模板或上传已有PPT即可开始全流程实测。</div>
+        </div>
       </div>
     </div>
 
@@ -1279,10 +2027,9 @@ def get_studio_html() -> str:
         <span>🛡️ 医学审查与单页变量巡检</span>
       </div>
       <div class="panel-scroll">
-        <!-- Audit Report Card -->
         <div class="audit-card">
           <div class="audit-title">
-            <span style="color: #10b981;">●</span>
+            <span style="color: var(--v54-green);">●</span>
             <span id="auditGrade">医学质量门禁评级: AA+</span>
           </div>
           <div class="audit-row"><span>总幻灯规模:</span> <span id="auditSlides">25 页标准化全案</span></div>
@@ -1291,29 +2038,27 @@ def get_studio_html() -> str:
           <div class="audit-row"><span>配图去重检验:</span> <span class="badge-pass" id="auditImages">0 重复配图</span></div>
         </div>
 
-        <!-- Single Slide Variable Inspector -->
-        <div style="font-size: 12px; font-weight: 700; color: #e2e8f0; margin-bottom: 8px;">当前页变量可编辑区</div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--v54-text); margin-bottom: 8px;">当前页变量可编辑区</div>
 
-        <!-- Slide Layout Reference Box -->
-        <div style="background: #111b2d; border: 1px dashed #38bdf8; border-radius: 8px; padding: 12px; margin-bottom: 16px;">
+        <div class="ref-box">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 11px; font-weight: 700; color: #38bdf8; text-transform: uppercase;">📸 页面排版参考</span>
-            <span style="font-size: 10px; color: #94a3b8;">支持 Ctrl/Cmd+V 粘贴截图</span>
+            <span style="font-size: 11px; font-weight: 700; color: var(--v54-accent); text-transform: uppercase;">📸 页面排版参考</span>
+            <span style="font-size: 10.5px; color: var(--v54-text-muted);">支持 Ctrl/Cmd+V 粘贴截图</span>
           </div>
 
-          <div id="refEmptyState" style="text-align: center; padding: 12px 4px; cursor: pointer; background: rgba(15, 23, 42, 0.6); border-radius: 6px;" onclick="document.getElementById('slideRefFileInput').click()">
-            <div style="font-size: 24px; margin-bottom: 4px;">📋</div>
-            <div style="font-size: 12px; color: #e2e8f0; font-weight: 600;">点击上传参考图 / 粘贴截图</div>
-            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">为当前页排版提供视觉构图与版式参考</div>
+          <div id="refEmptyState" class="ref-empty" onclick="document.getElementById('slideRefFileInput').click()">
+            <div style="font-size: 22px; margin-bottom: 4px;">📋</div>
+            <div style="font-size: 12px; color: var(--v54-text); font-weight: 600;">点击上传参考图 / 粘贴截图</div>
+            <div style="font-size: 11px; color: var(--v54-text-muted); margin-top: 2px;">为当前页排版提供视觉构图与版式参考</div>
           </div>
 
           <div id="refActiveState" style="display: none; flex-direction: column; gap: 8px;">
-            <div style="position: relative; border-radius: 6px; overflow: hidden; max-height: 140px; border: 1px solid #1e293b; background: #090d16; display: flex; justify-content: center;">
+            <div style="position: relative; border-radius: 10px; overflow: hidden; max-height: 140px; border: 1px solid var(--v54-border); background: var(--v54-subtle); display: flex; justify-content: center;">
               <img id="refThumbImg" src="" style="max-height: 140px; width: auto; object-fit: contain;">
-              <button onclick="deleteSlideRef()" style="position: absolute; top: 4px; right: 4px; background: rgba(239,68,68,0.85); color: #fff; border: none; border-radius: 4px; padding: 2px 6px; font-size: 10px; cursor: pointer;">移除</button>
+              <button onclick="deleteSlideRef()" style="position: absolute; top: 6px; right: 6px; background: var(--v54-red); color: #fff; border: none; border-radius: 9999px; padding: 3px 8px; font-size: 10px; font-weight: 600; cursor: pointer;">移除</button>
             </div>
-            <div id="refAnalysisText" style="font-size: 11px; color: #2dd4bf; background: rgba(45,212,191,0.1); padding: 6px 8px; border-radius: 4px; line-height: 1.4;"></div>
-            <button class="btn-header" style="width: 100%; font-size: 11px; padding: 6px; justify-content: center; background: #0284c7; color: #fff;" onclick="applyRefLayout()">
+            <div id="refAnalysisText" style="font-size: 11px; color: var(--v54-green-ink); background: var(--v54-green-soft); padding: 7px 9px; border-radius: 8px; line-height: 1.45;"></div>
+            <button class="btn-header btn-primary" style="width: 100%; font-size: 11.5px; padding: 7px;" onclick="applyRefLayout()">
               🤖 参照参考图自动匹配排版
             </button>
           </div>
@@ -1329,7 +2074,7 @@ def get_studio_html() -> str:
         </div>
         <div class="form-group">
           <label>引用文献标号</label>
-          <input class="form-input" id="slideCites" readonly style="color: #94a3b8;">
+          <input class="form-input" id="slideCites" readonly>
         </div>
         <div class="form-group">
           <label>学术脚注 (Footnote)</label>
@@ -1339,17 +2084,107 @@ def get_studio_html() -> str:
     </div>
   </div>
 
-  <!-- Toast Notification Container -->
+  <!-- Evidence Inspector Drawer Modal -->
+  <div id="evidenceModal" class="v54-modal-backdrop" onclick="if(event.target===this) closeEvidenceModal()">
+    <div class="v54-modal-sheet">
+      <div class="v54-modal-header">
+        <div>
+          <h2 style="font-size:16px; font-weight:700; color:var(--v54-text);">📚 循证文献与页面映射巡检 (Evidence Inspector)</h2>
+          <p style="font-size:12px; color:var(--v54-text-secondary); margin-top:2px;">检索全案已绑定的文献标号与要点，点击即可跳转至对应幻灯片</p>
+        </div>
+        <button class="btn-header" style="border-radius:9999px;" onclick="closeEvidenceModal()">✕ 关闭</button>
+      </div>
+      <div style="padding: 12px 22px; border-bottom: 1px solid var(--v54-border); display:flex; gap:10px; align-items:center;">
+        <input type="text" id="evidenceFilterInput" class="form-input" placeholder="输入关键词、页码或 Ref 编号筛选..." oninput="renderEvidenceDrawer()">
+        <span id="evidenceCountBadge" class="asset-pill" style="font-family:var(--v54-font-mono);">0 条映射</span>
+      </div>
+      <div class="v54-modal-body" id="evidenceDrawerBody"></div>
+    </div>
+  </div>
+
   <div id="toastContainer" style="position: fixed; bottom: 24px; right: 24px; z-index: 99999; display: flex; flex-direction: column; gap: 8px; pointer-events: none;"></div>
 
   <script>
     let activeMode = 'wizard';
+    let studioCanvasMode = 'stage';
     let currentWizStep = 1;
     let selectedPresetId = 'academic-defense';
     let currentPlan = null;
     let currentSlideIndex = 0;
     let slideImages = [];
     let pollInterval = null;
+
+    function setTheme(theme) {
+      const next = (theme === 'dark') ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('via54_theme', next); } catch (e) {}
+      const lBtn = document.getElementById('themeLightBtn');
+      const dBtn = document.getElementById('themeDarkBtn');
+      if (lBtn) lBtn.classList.toggle('is-active', next === 'light');
+      if (dBtn) dBtn.classList.toggle('is-active', next === 'dark');
+    }
+
+    function setStudioCanvasMode(mode) {
+      studioCanvasMode = mode === 'grid' ? 'grid' : 'stage';
+      const stage = document.getElementById('stageDropZone');
+      const grid = document.getElementById('studioDeckGrid');
+      const tStage = document.getElementById('studioStageTab');
+      const tGrid = document.getElementById('studioGridTab');
+      if (tStage) tStage.classList.toggle('is-active', studioCanvasMode === 'stage');
+      if (tGrid) tGrid.classList.toggle('is-active', studioCanvasMode === 'grid');
+      if (stage) stage.style.display = studioCanvasMode === 'stage' ? 'flex' : 'none';
+      if (grid) grid.classList.toggle('is-open', studioCanvasMode === 'grid');
+    }
+
+    function scrollStudioFilmstrip(dir) {
+      const track = document.getElementById('studioFilmstripTrack');
+      if (track) track.scrollBy({ left: dir * 320, behavior: 'smooth' });
+    }
+
+    function openEvidenceModal() {
+      const m = document.getElementById('evidenceModal');
+      if (m) m.classList.add('is-open');
+      renderEvidenceDrawer();
+      const inp = document.getElementById('evidenceFilterInput');
+      if (inp) inp.focus();
+    }
+
+    function closeEvidenceModal() {
+      const m = document.getElementById('evidenceModal');
+      if (m) m.classList.remove('is-open');
+    }
+
+    function renderEvidenceDrawer() {
+      const body = document.getElementById('evidenceDrawerBody');
+      const badge = document.getElementById('evidenceCountBadge');
+      const q = (document.getElementById('evidenceFilterInput') ? document.getElementById('evidenceFilterInput').value : '').trim().toLowerCase();
+      if (!body || !currentPlan || !currentPlan.slides) return;
+      const rows = [];
+      currentPlan.slides.forEach((s, idx) => {
+        const cites = s.citations || [];
+        const text = `${idx + 1} ${s.title || ''} ${s.headline || ''} ${cites.join(' ')}`.toLowerCase();
+        if (!q || text.includes(q)) {
+          rows.push({ idx, s, cites });
+        }
+      });
+      if (badge) badge.innerText = `${rows.length} 页映射`;
+      if (rows.length === 0) {
+        body.innerHTML = '<div style="text-align:center; padding:24px; color:var(--v54-text-muted);">未匹配到相关幻灯或文献条目</div>';
+        return;
+      }
+      body.innerHTML = rows.map(({ idx, s, cites }) => `
+        <div class="evidence-row">
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:700; color:var(--v54-text);">P${String(idx + 1).padStart(2, '0')} · ${s.title || ''}</div>
+            <div style="font-size:11.5px; color:var(--v54-text-secondary); margin-top:2px;">${s.headline || s.type || ''}</div>
+            <div style="margin-top:5px; display:flex; gap:5px; flex-wrap:wrap;">
+              ${cites.length ? cites.map(c => `<span class="asset-pill" style="padding:2px 8px; font-size:10.5px; background:var(--v54-amber-soft); color:var(--v54-amber-ink); border-color:transparent;">Ref [${c}]</span>`).join('') : '<span style="font-size:11px; color:var(--v54-text-muted);">无直接文献角标</span>'}
+            </div>
+          </div>
+          <button class="btn-header" onclick="closeEvidenceModal(); switchMode('studio'); setStudioCanvasMode('stage'); selectSlide(${idx});">定位 P${String(idx + 1).padStart(2, '0')}</button>
+        </div>
+      `).join('');
+    }
 
     function switchMode(mode) {
       activeMode = mode;
@@ -1394,13 +2229,8 @@ def get_studio_html() -> str:
           card.style.display = 'none';
         }
       }
-
-      if (step === 3) {
-        renderWizardStep3();
-      }
-      if (step === 4) {
-        updateWizSummary();
-      }
+      if (step === 3) renderWizardStep3();
+      if (step === 4) updateWizSummary();
     }
 
     function updateWizSummary() {
@@ -1473,7 +2303,7 @@ def get_studio_html() -> str:
         const hlEl = document.getElementById('wizSlideHeadline');
         if (hlEl) hlEl.value = s.headline || '';
         const bEl = document.getElementById('wizSlideBullets');
-        if (bEl) bEl.value = (s.bullets || []).join('\\n');
+        if (bEl) bEl.value = (s.bullets || []).join('\n');
         const cEl = document.getElementById('wizSlideCites');
         if (cEl) cEl.value = (s.citations || []).join(', ');
         const fnEl = document.getElementById('wizSlideFootnote');
@@ -1490,15 +2320,11 @@ def get_studio_html() -> str:
     }
 
     function wizPrevSlide() {
-      if (currentSlideIndex > 0) {
-        selectWizSlide(currentSlideIndex - 1);
-      }
+      if (currentSlideIndex > 0) selectWizSlide(currentSlideIndex - 1);
     }
 
     function wizNextSlide() {
-      if (currentPlan && currentSlideIndex < currentPlan.slides.length - 1) {
-        selectWizSlide(currentSlideIndex + 1);
-      }
+      if (currentPlan && currentSlideIndex < currentPlan.slides.length - 1) selectWizSlide(currentSlideIndex + 1);
     }
 
     function onWizTitleChange() {
@@ -1526,6 +2352,7 @@ def get_studio_html() -> str:
     }
 
     async function init() {
+      setTheme(document.documentElement.getAttribute('data-theme') || 'light');
       await fetchStatus();
       await fetchPlan();
       await fetchSlides();
@@ -1563,9 +2390,7 @@ def get_studio_html() -> str:
           const wt = document.getElementById('wizTemplateInfo');
           if (wt) wt.innerText = '当前使用：' + data.template_name;
         }
-        if (data.audit) {
-          updateAuditCard(data.audit);
-        }
+        if (data.audit) updateAuditCard(data.audit);
       } catch (e) {
         console.error('Status fetch failed', e);
       }
@@ -1588,8 +2413,50 @@ def get_studio_html() -> str:
         const data = await res.json();
         slideImages = data.images || [];
         updateSlideView();
+        renderStudioCarouselAndGrid();
       } catch (e) {
         console.error('Slides fetch failed', e);
+      }
+    }
+
+    function renderStudioCarouselAndGrid() {
+      if (!currentPlan || !currentPlan.slides) return;
+      const track = document.getElementById('studioFilmstripTrack');
+      const grid = document.getElementById('studioDeckGrid');
+      if (track) {
+        track.innerHTML = '';
+        currentPlan.slides.forEach((s, idx) => {
+          const thumb = document.createElement('div');
+          thumb.className = 'filmstrip-thumb' + (idx === currentSlideIndex ? ' active' : '');
+          thumb.onclick = () => selectSlide(idx);
+          const imgB64 = slideImages[idx];
+          thumb.innerHTML = `
+            <div class="filmstrip-thumb-img">
+              ${imgB64 ? `<img src="data:image/png;base64,${imgB64}" alt="Slide ${idx + 1}">` : `<span style="font-size:10px;color:#7A8496;">P${String(idx + 1).padStart(2, '0')}</span>`}
+            </div>
+            <div class="filmstrip-thumb-meta">${String(idx + 1).padStart(2, '0')} · ${s.title || ''}</div>
+          `;
+          track.appendChild(thumb);
+        });
+      }
+      if (grid) {
+        grid.innerHTML = '';
+        currentPlan.slides.forEach((s, idx) => {
+          const card = document.createElement('div');
+          card.className = 'deck-card' + (idx === currentSlideIndex ? ' active' : '');
+          card.onclick = () => { selectSlide(idx); setStudioCanvasMode('stage'); };
+          const imgB64 = slideImages[idx];
+          card.innerHTML = `
+            <div class="deck-card-thumb">
+              ${imgB64 ? `<img src="data:image/png;base64,${imgB64}" alt="Slide ${idx + 1}">` : `<span style="font-size:11px;color:#7A8496;">Slide ${idx + 1}</span>`}
+            </div>
+            <div class="deck-card-body">
+              <div class="deck-card-num">P${String(idx + 1).padStart(2, '0')} · ${s.type || ''}</div>
+              <div class="deck-card-title">${s.title || ''}</div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
       }
     }
 
@@ -1606,17 +2473,17 @@ def get_studio_html() -> str:
       const wf = document.getElementById('wizFontSelect');
       if (wf) wf.value = f;
 
-      // Render slide list
       const container = document.getElementById('slideListContainer');
       container.innerHTML = '';
       currentPlan.slides.forEach((s, idx) => {
         const div = document.createElement('div');
         div.className = 'slide-nav-item' + (idx === currentSlideIndex ? ' active' : '');
-        div.innerHTML = `<span>${idx + 1}. ${s.title.substring(0, 16)}</span><span style="font-size:10px; opacity:0.6;">${s.type}</span>`;
+        div.innerHTML = `<span>${idx + 1}. ${s.title.substring(0, 16)}</span><span style="font-size:10px; opacity:0.65;">${s.type}</span>`;
         div.onclick = () => selectSlide(idx);
         container.appendChild(div);
       });
 
+      renderStudioCarouselAndGrid();
       renderSlideEditor();
     }
 
@@ -1624,6 +2491,8 @@ def get_studio_html() -> str:
       currentSlideIndex = idx;
       renderPlanForm();
       updateSlideView();
+      const activeThumb = document.querySelectorAll('#studioFilmstripTrack .filmstrip-thumb')[idx];
+      if (activeThumb) activeThumb.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
     }
 
     function renderSlideEditor() {
@@ -1632,7 +2501,7 @@ def get_studio_html() -> str:
       document.getElementById('currentSlideTitle').innerText = s.title;
       document.getElementById('currentSlideType').innerText = `Slide ${currentSlideIndex + 1} (${s.type})`;
       document.getElementById('slideHeadline').value = s.headline || '';
-      document.getElementById('slideBullets').value = (s.bullets || []).join('\\n');
+      document.getElementById('slideBullets').value = (s.bullets || []).join('\n');
       document.getElementById('slideCites').value = (s.citations || []).join(', ');
       document.getElementById('slideFootnote').value = s.footnote || '';
       document.getElementById('pageText').innerText = `${String(currentSlideIndex + 1).padStart(2, '0')} / ${currentPlan.slides.length}`;
@@ -1653,9 +2522,7 @@ def get_studio_html() -> str:
     }
 
     function nextSlide() {
-      if (currentPlan && currentSlideIndex < currentPlan.slides.length - 1) {
-        selectSlide(currentSlideIndex + 1);
-      }
+      if (currentPlan && currentSlideIndex < currentPlan.slides.length - 1) selectSlide(currentSlideIndex + 1);
     }
 
     async function selectPreset(presetId) {
@@ -1719,7 +2586,7 @@ def get_studio_html() -> str:
 
     function onSlideBulletsChange() {
       if (currentPlan && currentPlan.slides[currentSlideIndex]) {
-        currentPlan.slides[currentSlideIndex].bullets = document.getElementById('slideBullets').value.split('\\n').filter(x => x.trim());
+        currentPlan.slides[currentSlideIndex].bullets = document.getElementById('slideBullets').value.split('\n').filter(x => x.trim());
       }
     }
 
@@ -1737,9 +2604,9 @@ def get_studio_html() -> str:
           body: JSON.stringify(currentPlan)
         });
         const data = await res.json();
-        alert(data.success ? '方案变量保存成功！' : '保存失败: ' + data.error);
+        showToast(data.success ? '方案变量保存成功！' : '保存失败: ' + data.error, data.success ? 'success' : 'error');
       } catch (e) {
-        alert('保存网络异常: ' + e);
+        showToast('保存网络异常: ' + e, 'error');
       }
     }
 
@@ -1817,12 +2684,12 @@ def get_studio_html() -> str:
           }
 
           const term = document.getElementById('termLogs');
-          if (term) {
+          if (term && data.logs && data.logs.length > 0) {
             term.innerHTML = data.logs.map(l => `<div class="term-log">${l}</div>`).join('');
             term.scrollTop = term.scrollHeight;
           }
           const wizTerm = document.getElementById('wizTermLogs');
-          if (wizTerm) {
+          if (wizTerm && data.logs && data.logs.length > 0) {
             wizTerm.innerHTML = data.logs.map(l => `<div class="term-log">${l}</div>`).join('');
             wizTerm.scrollTop = wizTerm.scrollHeight;
           }
@@ -1847,9 +2714,11 @@ def get_studio_html() -> str:
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      const bg = type === 'success' ? '#064e3b' : (type === 'error' ? '#7f1d1d' : '#1e293b');
-      const border = type === 'success' ? '#10b981' : (type === 'error' ? '#ef4444' : '#38bdf8');
-      toast.style.cssText = `background: ${bg}; border: 1px solid ${border}; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 12px; font-weight: 500; box-shadow: 0 6px 16px rgba(0,0,0,0.6); opacity: 0; transform: translateY(10px); transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: auto; max-width: 380px; line-height: 1.4;`;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const bg = type === 'success' ? 'var(--v54-green-soft)' : (type === 'error' ? 'var(--v54-red-soft)' : (isDark ? 'rgba(36, 37, 43, 0.92)' : 'rgba(255, 255, 255, 0.92)'));
+      const fg = type === 'success' ? 'var(--v54-green-ink)' : (type === 'error' ? 'var(--v54-red-ink)' : 'var(--v54-text)');
+      const border = type === 'success' ? 'var(--v54-green)' : (type === 'error' ? 'var(--v54-red)' : 'var(--v54-border-strong)');
+      toast.style.cssText = `background: ${bg}; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid ${border}; color: ${fg}; padding: 10px 16px; border-radius: 14px; font-size: 12.5px; font-weight: 600; box-shadow: var(--v54-shadow-md); opacity: 0; transform: translateY(10px); transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: auto; max-width: 380px; line-height: 1.45;`;
       toast.innerText = message;
       container.appendChild(toast);
       requestAnimationFrame(() => {
@@ -1960,9 +2829,11 @@ def get_studio_html() -> str:
         const thumb = document.getElementById('refThumbImg');
         if (thumb) thumb.src = data.url + '?t=' + Date.now();
         const text = document.getElementById('refAnalysisText');
-        const desc = data.analysis ? `💡 推荐版式: ${data.analysis.layout_name} (${data.analysis.aspect_ratio || '标准画幅'})\n${data.analysis.suggestion || ''}` : '已绑定排版参考图';
+        const layoutName = data.analysis ? (data.analysis.layout_name || data.analysis.recommended_archetype || 'CARD_GRID_3') : '';
+        const suggestion = data.analysis ? (data.analysis.suggestion || data.analysis.description || '') : '';
+        const desc = data.analysis ? `💡 推荐版式: ${layoutName} (${data.analysis.aspect_ratio || '标准画幅'})\n${suggestion}` : '已绑定排版参考图';
         if (text) text.innerText = desc;
-        if (wizStatus) wizStatus.innerText = data.analysis ? `已绑定参考图 | 推荐版式: ${data.analysis.layout_name} (${data.analysis.aspect_ratio})` : '已绑定参考图';
+        if (wizStatus) wizStatus.innerText = data.analysis ? `已绑定参考图 | 推荐版式: ${layoutName} (${data.analysis.aspect_ratio})` : '已绑定参考图';
         if (wizBtnApply) wizBtnApply.style.display = 'inline-flex';
       } else {
         if (emptyBox) emptyBox.style.display = 'block';
@@ -1989,11 +2860,13 @@ def get_studio_html() -> str:
         });
         const data = await res.json();
         if (data.success) {
-          showToast(`第 ${slideNum} 页参考图上传并解析成功！推荐版式: ${data.analysis ? data.analysis.layout_name : ''}`, 'success');
+          const analysis = data.analysis || (data.reference && data.reference.analysis);
+          const layoutName = analysis ? (analysis.layout_name || analysis.recommended_archetype || '') : '';
+          showToast(`第 ${slideNum} 页参考图上传并解析成功！推荐版式: ${layoutName}`, 'success');
           renderReferencePanel({
             exists: true,
             url: `/api/slide-reference-img?slide_num=${slideNum}`,
-            analysis: data.analysis
+            analysis: analysis
           });
         } else {
           showToast('参考图上传失败: ' + (data.error || '未知错误'), 'error');
@@ -2046,9 +2919,7 @@ def get_studio_html() -> str:
         const data = await res.json();
         if (data.success) {
           showToast(data.message || 'PPT 审查通过！', 'success');
-          if (data.audit) {
-            updateAuditCard(data.audit);
-          }
+          if (data.audit) updateAuditCard(data.audit);
           await fetchSlides();
           selectSlide(0);
         } else {
@@ -2114,7 +2985,6 @@ def get_studio_html() -> str:
         const file = e.dataTransfer.files[0];
         const fname = file.name.toLowerCase();
 
-        // 1. Outline file detection (.docx, .md, .txt, .json)
         if (fname.endsWith('.docx') || fname.endsWith('.md') || fname.endsWith('.txt') || (fname.endsWith('.json') && !fname.includes('template'))) {
           showToast(`检测到大纲文件，正在上传并解析: ${file.name}...`, 'info');
           try {
@@ -2145,13 +3015,11 @@ def get_studio_html() -> str:
           return;
         }
 
-        // 2. Image reference detection (.png, .jpg, .jpeg, .webp, .svg)
         if (fname.endsWith('.png') || fname.endsWith('.jpg') || fname.endsWith('.jpeg') || fname.endsWith('.webp') || fname.endsWith('.svg')) {
           uploadReferenceBlob(file, file.name);
           return;
         }
 
-        // 3. PPTX file detection
         if (!fname.endsWith('.pptx')) {
           showToast('支持拖入 .docx/.md 大纲文件、排版参考图(.png/.jpg) 或 .pptx 演示文稿', 'error');
           return;
@@ -2200,7 +3068,6 @@ def get_studio_html() -> str:
       }
     }
 
-    // Global Clipboard Paste Listener for Reference Images
     window.addEventListener('paste', async (e) => {
       if (!e.clipboardData || !e.clipboardData.items) return;
       const items = e.clipboardData.items;
