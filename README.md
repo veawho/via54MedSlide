@@ -105,6 +105,14 @@ chmod +x setup.sh
 
 ---
 
+## 🌐 Architecture & Technical Comparison | via54Lab Portal
+
+- **Canonical Blog Comparison / 深度对比与架构解析**：[via54MedSlide & via54Design vs Gamma, Tome & Canva AI: Compile-Grade 0px Typography & Pure Go Speed](https://via54.net/index/blog/medslide-design-vs-gamma-tome-canva.html)
+- **Live Medical Slide Studio / 在线演示工作台**：[via54.net/medslide/](https://via54.net/medslide/)
+- **via54Lab Studio Portal & Enterprise Solutions / 实验室总入口与企业级方案**：[via54.net/index/](https://via54.net/index/) · [Enterprise Solutions](https://via54.net/index/solutions.html)
+
+---
+
 ## 📄 开源许可证
 
 本项目基于 [MIT License](./LICENSE) 协议开源。
