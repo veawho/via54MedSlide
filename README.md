@@ -1,6 +1,6 @@
 <!-- via54Lab-brand-header:start -->
 <div align="center">
-  <img src="./assets/via54-icon-128.png" alt="via54MedSlide" width="64" height="64" />
+  <img src="./assets/via54-icon-128.png?v=62" alt="via54MedSlide" width="64" height="64" />
   <br/>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/via54lab-lockup-horizontal-dark.svg" />
