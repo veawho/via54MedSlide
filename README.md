@@ -10,6 +10,16 @@
 </div>
 <!-- via54Lab-brand-header:end -->
 
+<!-- via54Lab-growth-cta:start -->
+<p align="center">
+  <a href="https://via54.net/medslide/"><strong>🚀 Live Demo 排版引擎</strong></a> · 
+  <a href="https://via54.net/index/blog/medslide-design-vs-gamma-tome-canva.html"><strong>📖 架构横评</strong></a> · 
+  <a href="https://via54.net/mcp"><strong>🔌 MCP Index</strong></a> · 
+  <a href="https://via54.net/index/services.html?utm_source=github&utm_medium=readme&utm_campaign=via54MedSlide"><strong>🛠️ 私有化部署 / 定制开发评估（30秒测算）</strong></a>
+</p>
+<p align="center"><sub>Enterprise private deployment, RAG tuning &amp; custom MCP integration — <a href="https://via54.net/index/services.html?utm_source=github&utm_medium=readme&utm_campaign=via54MedSlide">get a 30s estimate &amp; full source code delivery on via54.net</a>.</sub></p>
+<!-- via54Lab-growth-cta:end -->
+
 <div align="center">
 
 # via54MedSlide
