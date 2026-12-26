@@ -40,6 +40,17 @@
 
 ## 🌟 核心特性与架构升级
 
+### Comparison: `via54MedSlide` vs Gamma, Canva AI, Marp & EvidenceMD
+
+| Capability | **via54MedSlide** (Open-Source) | Gamma / Canva AI | Marp / Quarto | EvidenceMD / MACg |
+|---|---|---|---|---|
+| **Deterministic 0px Layout Engine** | Yes (Flexbox + Knuth-Plass + AABB solver) | Stochastic AI layouts | Strict CSS/Markdown | Cloud templates |
+| **Native OOXML Citations & Superscripts** | Yes (`baseline="30000"`, 1:1 footnote table) | Manual / flat text | Manual Markdown | Literature-linked |
+| **Local-First Editable `.pptx` Output** | Yes (pure Python, institutional templates) | Web-first export | CLI export | Cloud web app |
+| **Automated Collision Linting** | Yes (`VisualLinter` AABB gate) | No | No | No |
+
+> **Full English Engineering Benchmark**: [via54MedSlide vs Gamma, Tome & Canva AI (EN)](https://via54.net/index/en/blog/medslide-design-vs-gamma-tome-canva.html) · [English Product Page](https://via54.net/index/en/project-via54medslide.html)
+
 `via54MedSlide` 专为临床学术交流、国家级课题答辩、指南宣讲等高规格演示场景设计，集成了现代编译级排版算法体系与跨 Agent 自愈部署架构：
 
 1. **5 大生产级排版算法内核**：
