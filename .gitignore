@@ -28,3 +28,6 @@ ENV/
 *.zip
 !templates_and_assets/*.zip
 .DS_Store
+
+# Large reference bundle (hosted on GitHub Releases; run scripts/fetch_canonical_refs.py)
+templates_and_assets/canonical_refs.zip
