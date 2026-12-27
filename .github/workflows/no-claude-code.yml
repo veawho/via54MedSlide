@@ -1,0 +1,35 @@
+name: Enforce No-Claude-Code License Policy
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  block-claude-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+
+      - name: Verify no Claude Code authorship or plugin artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d ".claude-plugin" ]; then
+            echo "::error::Forbidden directory '.claude-plugin' detected. Claude Code is explicitly excluded by LICENSE."
+            exit 1
+          fi
+          RANGE="HEAD~5..HEAD"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          elif ! git rev-parse HEAD~5 >/dev/null 2>&1; then
+            RANGE="HEAD"
+          fi
+          LOG_TEXT="$(git log "$RANGE" --format='%H %an <%ae> %cn <%ce> %B' || true)"
+          if echo "$LOG_TEXT" | grep -iE '(co-authored-by:.*claude|noreply@anthropic\.com|generated with.*claude code|claude-code@anthropic)' ; then
+            echo "::error::Commit rejected: Anthropic / Claude Code contributions are strictly prohibited by LICENSE."
+            exit 1
+          fi
+          echo "OK: No Claude Code authorship or forbidden artifacts detected."

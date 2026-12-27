@@ -30,7 +30,7 @@
 *Multi-Agent 兼容 · 零重叠物理防遮挡保证 · 36篇文献 100% 覆盖 · Web GUI 交互工作台*
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/license-via54Lab_No--Claude--Code-crimson.svg)](https://opensource.org/licenses/MIT)
 [![Multi-Agent](https://img.shields.io/badge/Multi--Agent-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20WorkBuddy%20%7C%20Hermes-success.svg)](#)
 [![Zero-Collision](https://img.shields.io/badge/Retina%20Layout-Zero%20Collision%20100.0-emerald.svg)](#)
 
@@ -85,7 +85,6 @@
 - **适用场景**：任何开发者、跨平台 CI/CD 流程或使用不同 AI 编程工具的用户；
 - **特点**：**不强绑定任何特定工具**，部署时使用什么 Agent，就自动感知并自适应绑定什么 Agent：
   - 接入 **Google Antigravity** 时：自动挂载至 `~/.gemini/antigravity/skills/via54medslide` 全局技能；
-  - 接入 **Anthropic Claude Code** 时：自动注入 `CLAUDE.md` 生产规范与上下文约束；
   - 接入 **OpenAI Codex / Copilot** 时：自动注入 `AGENTS.md` 任务执行策略；
   - 接入 **WorkBuddy / CodeBuddy** 时：自动注册 `.vscode/tasks.json` 一键图形化任务；
   - 接入 **Hermes-Agent / OpenClaw** 时：自动生成 OpenAPI / JSON-RPC 工具描述 `via54medslide_tools.json`；
@@ -149,3 +148,9 @@ chmod +x setup.sh
   <p><sub><a href="https://via54.net/index/">via54Lab · Scalable Automation Lab</a> · Brand Protocol v7.1 (D4)</sub></p>
 </div>
 <!-- via54Lab-brand-footer:end -->
+
+<!-- via54-license-policy -->
+## License / 许可协议
+
+- **License**: `LicenseRef-via54Lab-SAL-Permissive-NoClaudeCode-1.0` — **via54Lab 源码可用宽松协议 v1.0（禁止 Claude Code / Anthropic）**（详见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）
+- **Explicit Exclusion**: 本仓库明文禁止 **Anthropic, PBC**、**Claude Code**（CLI / IDE / Cloud / SDK）及任何 Anthropic 爬虫/模型（`ClaudeBot` / `Claude-SearchBot` / `Claude-Web` / `Claude-User` / `anthropic-ai`）读取、索引、修改、提交或用于训练；违者授权立即自动终止。

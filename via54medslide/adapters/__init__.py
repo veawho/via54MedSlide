@@ -5,7 +5,6 @@ adapters/__init__.py - Unified Agent Adapter Hub & Auto-Detector
 from typing import List, Dict, Any, Optional
 from .base import BaseAgentAdapter
 from .antigravity import AntigravityAdapter
-from .claude_code import ClaudeCodeAdapter
 from .codex import CodexAdapter
 from .workbuddy import WorkBuddyAdapter
 from .hermes_openclaw import HermesOpenClawAdapter
@@ -13,7 +12,6 @@ from .trae import TraeAdapter
 
 ALL_ADAPTERS: List[BaseAgentAdapter] = [
     AntigravityAdapter(),
-    ClaudeCodeAdapter(),
     CodexAdapter(),
     WorkBuddyAdapter(),
     HermesOpenClawAdapter(),

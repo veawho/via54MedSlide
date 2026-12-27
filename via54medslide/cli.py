@@ -80,7 +80,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     bind_p.add_argument(
         "--agent",
-        choices=["antigravity", "claude_code", "codex", "workbuddy", "hermes_openclaw", "trae", "all"],
+        choices=["antigravity", "codex", "workbuddy", "hermes_openclaw", "trae", "all"],
         default=None,
         help="Specify target agent to bind (default: auto-detect active host agent)"
     )
