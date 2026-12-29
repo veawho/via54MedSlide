@@ -48,18 +48,24 @@ class MetadataConfig:
         subtitle: str = "从流行病学认知、远期轨迹至规范化综合干预",
         department: str = "儿科呼吸与变态反应循证医学研讨",
         date: str = "2026 年 9 月",
-        template_path: str = "/Users/david/.gemini/antigravity/scratch/hh_ai_eval/幻灯模板.pptx",
-        refs_path: str = "/Users/david/.gemini/antigravity/scratch/hh_ai_eval/参考文献.zip",
-        figures_dir: str = "/Users/david/.gemini/antigravity/scratch/medslide_engine/extracted_figures",
+        template_path: Optional[str] = None,
+        refs_path: Optional[str] = None,
+        figures_dir: Optional[str] = None,
         outline_path: Optional[str] = None,
     ):
         self.title = title
         self.subtitle = subtitle
         self.department = department
         self.date = date
-        self.template_path = template_path
-        self.refs_path = refs_path
-        self.figures_dir = figures_dir
+        # 路径不再写死开发者家目录：显式入参 → 环境变量 → 仓库内相对位置
+        _repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.template_path = template_path or os.environ.get("VIA54_MEDSLIDE_TEMPLATE", "")
+        self.refs_path = refs_path or os.environ.get("VIA54_MEDSLIDE_REFS", "")
+        self.figures_dir = (
+            figures_dir
+            or os.environ.get("VIA54_MEDSLIDE_FIGURES", "")
+            or os.path.join(_repo_root, "templates_and_assets", "figures")
+        )
         self.outline_path = outline_path
 
     def to_dict(self) -> Dict[str, Any]:

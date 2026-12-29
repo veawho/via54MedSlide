@@ -2,9 +2,9 @@
 """Generate 20 publication-grade 300-DPI bilingual clinical figures (10 ZH + 10 EN)
 for via54MedSlide v2.0 Executive Medical Keynote Layout.
 
-Output:
-  D:/agent/ai/projects/via54MedSlide/templates_and_assets/figures_zh/
-  D:/agent/ai/projects/via54MedSlide/templates_and_assets/figures_en/
+Output (相对本仓库根目录，运行时由脚本自身位置解析):
+  <repo>/templates_and_assets/figures_zh/
+  <repo>/templates_and_assets/figures_en/
 Each image: 1500x1050 px (5.0x3.5 in @ 300 DPI), clean white/soft-mint background.
 """
 

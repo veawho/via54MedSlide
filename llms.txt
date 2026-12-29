@@ -1,0 +1,29 @@
+# via54MedSlide
+
+> 生产级全自动循证医学 PPTX 生成与排版引擎：零重叠排版、引文全覆盖、Web GUI 与 CLI 双入口。
+
+## 核心文档
+- [README.md](README.md)：核心特性、双版本说明、部署与命令表
+- [README_EN.md](README_EN.md)：English version
+- [CLAUDE.md](CLAUDE.md)：仓库工程约定
+
+## 关键文件路径
+- `via54medslide/`：核心包（命令行入口 `via54medslide.cli`）
+- `scripts/`：辅助脚本
+- `skills/`：随附 Agent Skill
+- `templates_and_assets/`：模板与排版素材
+- `tests/`：测试
+- `setup.sh` / `setup.bat`：Linux/macOS 与 Windows 一键自愈部署
+- `setup.py` / `pyproject.toml` / `requirements.txt`：打包与依赖
+- `via54medslide_tools.json`：工具清单
+- `assets/`：图标与展示资源
+
+## 命令速查
+```bash
+python3 -m via54medslide.cli gui --port 9050       # Web 交互工作台
+python3 -m via54medslide.cli generate              # 端到端批量生成全案文稿
+python3 -m via54medslide.cli audit <pptx_file>     # 几何防遮挡与文献审查
+python3 -m via54medslide.cli doctor --heal         # 环境自检与依赖一键修复
+python3 -m via54medslide.cli wizard                # 交互式新手引导
+python3 -m via54medslide.cli bind                  # 重新绑定当前宿主 Agent
+```

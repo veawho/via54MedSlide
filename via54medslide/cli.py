@@ -111,7 +111,7 @@ def build_parser() -> argparse.ArgumentParser:
     algo_lint_p.add_argument(
         "pptx_path",
         nargs="?",
-        default="/Users/david/Desktop/儿童及青少年哮喘全程管理_高阶图文版.pptx",
+        default=None,
         help="Path to PPTX file to audit with geometric linter"
     )
 
@@ -243,7 +243,7 @@ def build_parser() -> argparse.ArgumentParser:
     audit_p.add_argument(
         "pptx_path",
         nargs="?",
-        default="/Users/david/Desktop/儿童及青少年哮喘全程管理_高阶图文版.pptx",
+        default=None,
         help="Path to presentation file to audit"
     )
 
@@ -252,7 +252,7 @@ def build_parser() -> argparse.ArgumentParser:
     prev_p.add_argument(
         "pptx_path",
         nargs="?",
-        default="/Users/david/Desktop/儿童及青少年哮喘全程管理_高阶图文版.pptx",
+        default=None,
         help="Source PPTX file"
     )
     prev_p.add_argument(
@@ -271,7 +271,7 @@ def build_parser() -> argparse.ArgumentParser:
     insp_p.add_argument(
         "pptx_path",
         nargs="?",
-        default="/Users/david/Desktop/儿童及青少年哮喘全程管理_高阶图文版.pptx",
+        default=None,
         help="Presentation file to inspect"
     )
 
@@ -448,6 +448,19 @@ def run_interactive_wizard() -> int:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    # PPTX 相关子命令：未显式给路径时用环境变量兜底；仍缺失或文件不存在则给可读错误
+    if hasattr(args, "pptx_path"):
+        if not args.pptx_path:
+            args.pptx_path = os.environ.get("VIA54_MEDSLIDE_PPTX", "").strip()
+        if not args.pptx_path:
+            Console.error(
+                "未提供 PPTX 路径：请用位置参数指定文件，或设置环境变量 VIA54_MEDSLIDE_PPTX 指向该文件。"
+            )
+            return 2
+        if not os.path.exists(args.pptx_path):
+            Console.error(f"文件不存在: {args.pptx_path}")
+            return 2
 
     # 1. 傻瓜式无参触发: 如果用户直接运行 traework，无任何参数，启动交互向导
     if not args.subcommand or args.subcommand == "wizard":

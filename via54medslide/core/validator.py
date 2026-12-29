@@ -31,10 +31,22 @@ class PlanValidator:
         if not plan.metadata.title:
             issues.append(ValidationIssue("ERROR", "metadata.title", "主标题不能为空"))
 
-        if not os.path.exists(plan.metadata.template_path):
+        if not plan.metadata.template_path:
+            issues.append(ValidationIssue(
+                "ERROR",
+                "metadata.template_path",
+                "未指定模板文件：请用 --template 指定，或设置环境变量 VIA54_MEDSLIDE_TEMPLATE",
+            ))
+        elif not os.path.exists(plan.metadata.template_path):
             issues.append(ValidationIssue("ERROR", "metadata.template_path", f"模板文件不存在: {plan.metadata.template_path}"))
 
-        if not os.path.exists(plan.metadata.refs_path):
+        if not plan.metadata.refs_path:
+            issues.append(ValidationIssue(
+                "ERROR",
+                "metadata.refs_path",
+                "未指定参考文献包：请用 --refs 指定，或设置环境变量 VIA54_MEDSLIDE_REFS",
+            ))
+        elif not os.path.exists(plan.metadata.refs_path):
             issues.append(ValidationIssue("ERROR", "metadata.refs_path", f"文献包不存在: {plan.metadata.refs_path}"))
 
         # 2. Design token checks

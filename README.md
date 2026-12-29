@@ -1,3 +1,25 @@
+<!-- via54-gh-hero:start -->
+# via54MedSlide
+
+> 生产级全自动循证医学 PPTX 生成与排版引擎——医学演示里字不打架、角标不错位、36 篇文献引文一条不漏。
+
+**核心能力**
+
+- 零重叠排版：视网膜几何防遮挡校验，文字块与角标不会互相覆盖
+- 引文全覆盖：36 篇文献 100% 覆盖，角标与文献条目可逐条复核
+- 一键自愈部署：`setup.sh` / `setup.bat` 自动扫依赖、静默补齐、配字体、绑宿主 Agent、跑高可用冒烟测试
+- 双入口：Web GUI 工作台（`gui`）、端到端批量生成（`generate`）、几何与文献审查（`audit`）
+
+**快速开始**
+
+```bash
+chmod +x setup.sh && ./setup.sh                  # Windows 双击 setup.bat
+python3 -m via54medslide.cli doctor --heal       # 环境自检与依赖一键修复
+```
+
+文档索引：[llms.txt](./llms.txt) · 完整说明见下方原有章节。
+<!-- via54-gh-hero:end -->
+
 <!-- via54Lab-brand-header:start -->
 <div align="center">
   <img src="./assets/via54-icon-128.png?v=70" alt="via54MedSlide" width="64" height="64" />
@@ -28,7 +50,6 @@
 
 <div align="center">
 
-# via54MedSlide
 
 > **🌐 语言选择 (Language)**: [🇨🇳 简体中文](#) (当前) | [🇺🇸 English](./README_EN.md)
 
