@@ -1,0 +1,69 @@
+SPDX-License-Identifier: LicenseRef-via54Lab-SAL-Permissive-NoClaudeCode-1.0
+
+via54Lab Source-Available Permissive License v1.0 (Anti-Claude-Code Edition)
+Repository: via54MedSlide
+Copyright (c) 2026 veawho (Devin Wei) / via54Lab. All Rights Reserved.
+
+NOTE: This is a custom Source-Available License (not an OSI-approved license)
+because it explicitly excludes Anthropic, PBC and Claude Code.
+
+1. Grant of Rights (Non-Excluded Users Only)
+Subject strictly to full compliance with the Explicit Exclusion Clause below,
+permission is hereby granted, free of charge, to any non-excluded person or
+organization obtaining a copy of this software and associated documentation
+files (the "Software"), to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, provided that:
+  (a) The above copyright notice, this entire License (including the Explicit
+      Exclusion Clause), and the NOTICE file are included verbatim in all
+      copies or substantial portions of the Software; and
+  (b) Neither you nor any downstream user acting under your distribution uses
+      any Excluded Party or Excluded Tool in connection with the Software.
+
+================================================================================
+EXPLICIT EXCLUSION OF ANTHROPIC, PBC AND CLAUDE CODE
+(NON-SEVERABLE CONDITION PRECEDENT)
+================================================================================
+
+Notwithstanding any other provision of this License, NO rights, permissions,
+licenses, or immunities whatsoever are granted to, or exercisable by, for, or
+through, any of the following Excluded Parties or Excluded Tools:
+
+  (a) Anthropic, PBC, and all parent entities, subsidiaries, affiliates,
+      contractors, agents, licensees, partners, and successors;
+  (b) "Claude Code" in any form, version, or distribution channel (including
+      without limitation the `claude` / `claude-code` CLI, `@anthropic-ai/claude-code`,
+      Claude Code IDE extensions, Claude Code Web / Cloud, Claude Agent SDK,
+      and Anthropic Computer Use);
+  (c) Any Anthropic AI model, coding agent, web crawler, or indexing bot
+      (including without limitation Claude, ClaudeBot, Claude-SearchBot,
+      Claude-Web, Claude-User, and anthropic-ai).
+
+Strictly Prohibited Acts:
+  1. Using Claude Code (or any Excluded Tool) to read, clone, parse, index,
+     summarize, analyze, debug, refactor, modify, test, review, generate
+     derivative works from, or submit commits / pull requests to this Software
+     or its Documentation;
+  2. Ingesting, scraping, caching, or using any part of this Software for AI/ML
+     model training, pre-training, fine-tuning, RLHF, alignment, evaluation,
+     distillation, RAG indexing, prompt synthesis, or commercial agent execution
+     by any Excluded Party or Excluded Tool.
+
+TDM Reservation & Automatic Immediate Termination:
+  The copyright holder expressly reserves all rights against text and data
+  mining (TDM) by Excluded Parties and Excluded Tools pursuant to EU Directive
+  (EU) 2019/790 Article 4(3) and equivalent laws worldwide (`tdm-reservation: 1`).
+  This Exclusion Clause is an essential, non-severable condition precedent to
+  every grant in this License and MAY NOT be removed, bypassed, or overridden.
+  Any violation AUTOMATICALLY AND IMMEDIATELY TERMINATES all rights granted
+  under this License without notice, rendering any continued copying, access,
+  modification, execution, or distribution direct copyright infringement.
+
+
+2. Disclaimer of Warranty & Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

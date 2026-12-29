@@ -1,11 +1,11 @@
 via54Lab License & Anti-Claude-Code Notice
 ==========================================
 Repository: via54MedSlide
-License: LicenseRef-via54Lab-SAL-Permissive-NoClaudeCode-1.0
+License: MIT OR LicenseRef-via54Lab-SAL-Permissive-NoClaudeCode-1.0  (dual-licensed; MIT is the default)
 Copyright (c) 2026 veawho (Devin Wei) / via54Lab. All Rights Reserved.
 
 EXPLICIT EXCLUSION: Anthropic, PBC, Claude Code (CLI / IDE / Cloud / SDK),
 and all Anthropic crawlers/models (ClaudeBot, Claude-SearchBot, Claude-Web,
 Claude-User, anthropic-ai) are strictly prohibited from reading, indexing,
 modifying, executing, committing to, or training on this repository.
-See LICENSE for full binding terms and automatic termination clause.
+See LICENSE (MIT full text), LICENSE-SAL (SAL full terms) and LICENSING.md.
