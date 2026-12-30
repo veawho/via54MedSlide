@@ -7,7 +7,7 @@ name = "via54medslide"
 version = "3.0.0"
 description = "Production-Grade Universal Evidence-Based Medical Presentation & Layout Engine"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 dependencies = [
     "python-pptx>=0.6.21",
     "Pillow>=9.0.0",
